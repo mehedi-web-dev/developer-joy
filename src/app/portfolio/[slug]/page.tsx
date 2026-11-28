@@ -37,101 +37,6 @@ export type ExtendedProject = Project & {
   gallery?: string[];
 };
 
-const FALLBACK_SLUG_PROJECTS: ExtendedProject[] = [
-  {
-    _id: "fb-1",
-    title: "Apex Logistics & Global Supply Chain",
-    slug: "apex-logistics",
-    shortDescription: "Enterprise corporate portal with interactive freight calculators, multilingual WPML support, and dynamic fleet tracking modules.",
-    description: "Apex Logistics needed a high-performance web presence capable of serving international logistics clients across Europe and North America. Developed using custom WordPress architecture, Elementor Pro custom widgets, ACF Pro dynamic meta structures, and multilingual WPML integration. Resulted in a 2.4x surge in customer freight quotation inquiries and sub-second load times worldwide.",
-    thumbnail: "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?q=80&w=1200&auto=format&fit=crop",
-    category: "WordPress & Elementor",
-    featured: true,
-    status: "published",
-    technologies: ["WordPress", "Elementor Pro", "ACF Pro", "WPML", "PHP", "Tailwind CSS"],
-    liveUrl: "https://example.com/apex-logistics",
-    createdAt: "2025-01-15T00:00:00.000Z",
-    updatedAt: "2025-01-15T00:00:00.000Z",
-    gallery: [
-      "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?q=80&w=1200&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1494412574643-ff11b0a5c1c3?q=80&w=1200&auto=format&fit=crop",
-    ],
-  },
-  {
-    _id: "fb-2",
-    title: "Lumina Home & Architectural Decor",
-    slug: "lumina-home",
-    shortDescription: "High-converting lifestyle e-commerce store with custom Ajax instant search, product swatch configurator, and Stripe 1-click checkout.",
-    description: "Lumina Home required an editorial lifestyle e-commerce experience for architectural furniture and luxury lighting. Engineered on WooCommerce with custom Ajax product filters, real-time stock variations, Stripe Elements checkout, and automated shipping calculators. Achieved a 42% lift in checkout conversion and zero cart abandonments due to speed.",
-    thumbnail: "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?q=80&w=1200&auto=format&fit=crop",
-    category: "WooCommerce",
-    featured: true,
-    status: "published",
-    technologies: ["WooCommerce", "WordPress", "Stripe API", "jQuery", "Tailwind CSS", "Redis"],
-    liveUrl: "https://example.com/lumina-home",
-    createdAt: "2025-02-10T00:00:00.000Z",
-    updatedAt: "2025-02-10T00:00:00.000Z",
-    gallery: [
-      "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?q=80&w=1200&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1513694203232-719a280e022f?q=80&w=1200&auto=format&fit=crop",
-    ],
-  },
-  {
-    _id: "fb-3",
-    title: "Salondor Luxury Salon & Booking",
-    slug: "salondor-booking",
-    shortDescription: "Modern salon booking platform featuring real-time stylist schedule sync, automated SMS reminders, and client dashboard.",
-    description: "Salondor needed an end-to-end appointment booking platform for a multi-location luxury salon chain. Built using Next.js App Router, React, TypeScript, and serverless PostgreSQL, with automated SMS notifications via Twilio and real-time stylist calendar synchronization.",
-    thumbnail: "https://images.unsplash.com/photo-1560066984-138dadb4c035?q=80&w=1200&auto=format&fit=crop",
-    category: "Full-Stack & Web Apps",
-    featured: true,
-    status: "published",
-    technologies: ["Next.js", "React", "TypeScript", "Tailwind CSS", "PostgreSQL", "Twilio"],
-    liveUrl: "https://example.com/salondor",
-    createdAt: "2025-03-01T00:00:00.000Z",
-    updatedAt: "2025-03-01T00:00:00.000Z",
-    gallery: [
-      "https://images.unsplash.com/photo-1560066984-138dadb4c035?q=80&w=1200&auto=format&fit=crop",
-    ],
-  },
-  {
-    _id: "fb-4",
-    title: "EcoPulse Clean Energy Analytics",
-    slug: "ecopulse-saas",
-    shortDescription: "Renewable energy analytics dashboard with live energy consumption metrics, solar yield estimations, and smooth Framer Motion data charts.",
-    description: "EcoPulse Clean Energy SaaS provides real-time solar farm analytics and predictive power generation telemetry. Designed and developed with modern React, Tailwind CSS, and Framer Motion charts for fluid data visualization.",
-    thumbnail: "https://images.unsplash.com/photo-1497435334941-8c899ee9e8e9?q=80&w=1200&auto=format&fit=crop",
-    category: "Full-Stack & Web Apps",
-    featured: true,
-    status: "published",
-    technologies: ["Next.js", "React", "Tailwind CSS", "Framer Motion", "Chart.js"],
-    liveUrl: "https://example.com/ecopulse",
-    createdAt: "2025-03-20T00:00:00.000Z",
-    updatedAt: "2025-03-20T00:00:00.000Z",
-    gallery: [
-      "https://images.unsplash.com/photo-1497435334941-8c899ee9e8e9?q=80&w=1200&auto=format&fit=crop",
-    ],
-  },
-  {
-    _id: "fb-5",
-    title: "MalwareShield Emergency Cleanup & Hardening",
-    slug: "malware-cleanup-case-study",
-    shortDescription: "Emergency remediation for an infected e-commerce platform. Cleaned hidden backdoors, Japanese SEO spam, and configured enterprise WAF.",
-    description: "A prominent business website experienced Google blacklisting due to Japanese SEO keyword injection and redirect malware. Successfully isolated infected files, removed malicious database entries, patched theme vulnerabilities, and configured Cloudflare WAF firewall rules with 2FA admin authentication.",
-    thumbnail: "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?q=80&w=1200&auto=format&fit=crop",
-    category: "Bug Fixing & Security",
-    featured: true,
-    status: "published",
-    technologies: ["Malware Cleanup", "WAF Firewall", "Backdoor Removal", "SSL/TLS", "PHP Hardening"],
-    liveUrl: "https://example.com/security",
-    createdAt: "2025-04-05T00:00:00.000Z",
-    updatedAt: "2025-04-05T00:00:00.000Z",
-    gallery: [
-      "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?q=80&w=1200&auto=format&fit=crop",
-    ],
-  },
-];
-
 const getDomain = (url?: string) => {
   if (!url) return "";
   return url.replace(/^https?:\/\//, "").replace(/\/$/, "");
@@ -153,26 +58,17 @@ const formatDate = (dateStr?: string) => {
  * Generate static params for ISR prerendering of published projects.
  */
 export async function generateStaticParams() {
-  const fallbackSlugs = FALLBACK_SLUG_PROJECTS.map((p) => ({ slug: p.slug }));
   try {
     const res = await getPublicProjects({ limit: 100 });
     if (res?.data && Array.isArray(res.data)) {
-      const dynamicSlugs = res.data
+      return res.data
         .filter((p) => p.status === "published" && p.slug)
         .map((p) => ({ slug: p.slug }));
-
-      const merged = [...dynamicSlugs];
-      for (const s of fallbackSlugs) {
-        if (!merged.some((m) => m.slug === s.slug)) {
-          merged.push(s);
-        }
-      }
-      return merged;
     }
   } catch {
     // If backend is unavailable during build, dynamic rendering handles it
   }
-  return fallbackSlugs;
+  return [];
 }
 
 /**
@@ -185,10 +81,7 @@ export async function generateMetadata({
 
   try {
     const res = await getPublicProjectByIdOrSlug(slug);
-    const project =
-      (res?.data && res.data.status === "published" ? res.data : null) ||
-      FALLBACK_SLUG_PROJECTS.find((p) => p.slug === slug) ||
-      null;
+    const project = res?.data && res.data.status === "published" ? res.data : null;
 
     if (!project) {
       return {
@@ -260,10 +153,6 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
       project = singleRes.data;
     }
 
-    if (!project) {
-      project = FALLBACK_SLUG_PROJECTS.find((p) => p.slug === slug) || null;
-    }
-
     if (allRes?.data && Array.isArray(allRes.data)) {
       const published = allRes.data.filter(
         (p) => p.status === "published" && p.title
@@ -279,17 +168,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
         );
       });
 
-      // Merge with fallback projects
-      const combined = [...published];
-      for (const fallback of FALLBACK_SLUG_PROJECTS) {
-        if (!combined.some((c) => c.slug === fallback.slug)) {
-          combined.push(fallback);
-        }
-      }
-
-      allPublished = combined;
-    } else {
-      allPublished = FALLBACK_SLUG_PROJECTS;
+      allPublished = published;
     }
   } catch (err: unknown) {
     console.error("Error fetching project details:", err instanceof Error ? err.message : String(err));
