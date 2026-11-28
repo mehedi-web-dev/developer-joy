@@ -39,7 +39,7 @@ export function Navbar() {
     { label: "About Me", href: "/#about" },
     { label: "Web development", href: "/#expectations" },
     { label: "Services", href: "/#services" },
-    { label: "Portfolio", href: "/#portfolio-preview" },
+    { label: "Portfolio", href: "/portfolio" },
   ];
 
   const handleLinkClick = (e: React.MouseEvent, href: string) => {

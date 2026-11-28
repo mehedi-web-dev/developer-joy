@@ -179,7 +179,7 @@ const HeroSection = () => {
               className="mt-10 flex flex-wrap items-center justify-center gap-3 text-xs font-medium text-default-500 sm:text-sm lg:justify-start"
             >
               <span>WordPress</span>
-              <span className="text-primary">✦</span>
+              <i className="text-primary not-italic">✦</i>
               <span>Elementor Pro</span>
               <span className="text-primary">✦</span>
               <span>WooCommerce</span>
