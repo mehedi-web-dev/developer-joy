@@ -244,7 +244,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
 
             <Link
               href="/portfolio"
-              className="inline-flex items-center gap-1.5 rounded-lg border border-divider bg-default-100/50 px-3.5 py-1.5 text-xs font-medium text-default-500 hover:border-primary/40 hover:text-primary transition-colors"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-divider bg-default-100/50 px-3.5 py-1.5 text-xs font-medium text-foreground hover:border-primary/40 hover:text-primary transition-colors"
             >
               <ArrowLeft size={13} />
               <span>Back to All Projects</span>
@@ -287,7 +287,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
                     href={project.liveUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-xl bg-primary px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-primary/25 hover:bg-primary/90 transition-all cursor-pointer"
+                    className="inline-flex items-center gap-2 rounded-xl bg-primary px-6 py-3 text-sm font-bold text-black shadow-lg shadow-primary/25 hover:bg-primary/90 hover:text-black transition-all cursor-pointer"
                   >
                     <Globe size={16} />
                     <span>Visit Live Website</span>
@@ -524,7 +524,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
                       href={project.liveUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex w-full items-center justify-center gap-2 rounded-xl bg-primary px-4 py-3 text-xs font-bold text-white shadow-lg shadow-primary/20 hover:bg-primary/90 transition-all cursor-pointer"
+                      className="flex w-full items-center justify-center gap-2 rounded-xl bg-primary px-4 py-3 text-xs font-bold text-black shadow-lg shadow-primary/20 hover:bg-primary/90 hover:text-black transition-all cursor-pointer"
                     >
                       <Globe size={14} />
                       <span>Launch Live Website</span>
@@ -749,7 +749,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
             <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
               <Link
                 href="/contact"
-                className="inline-flex items-center gap-2 rounded-xl bg-primary px-7 py-3.5 text-sm font-semibold text-white shadow-lg shadow-primary/25 hover:bg-primary/90 transition-all"
+                className="inline-flex items-center gap-2 rounded-xl bg-primary px-7 py-3.5 text-sm font-bold text-black shadow-lg shadow-primary/25 hover:bg-primary/90 hover:text-black transition-all"
               >
                 <span>Book a Consultation</span>
                 <ArrowRight size={16} />

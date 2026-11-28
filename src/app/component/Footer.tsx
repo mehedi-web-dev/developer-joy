@@ -278,7 +278,7 @@ export default function Footer() {
             whileHover={{ y: -4 }}
             whileTap={{ scale: 0.9 }}
             aria-label="Back to top"
-            className="flex h-10 w-10 items-center justify-center rounded-xl border border-divider text-default-500 transition-colors hover:border-primary hover:bg-primary hover:text-white"
+            className="flex h-10 w-10 items-center justify-center rounded-xl border border-divider text-default-500 transition-colors hover:border-primary hover:bg-primary hover:text-black"
           >
             <ArrowUp size={19} />
           </motion.button>
