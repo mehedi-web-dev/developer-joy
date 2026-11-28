@@ -12,44 +12,47 @@ export function ExpectationsSection({ hideDesktopSlot = false }: ExpectationsSec
 
   const expectations = [
     {
-      title: "Professional Web Development & Design",
+      title: "Web Development & Design",
       subtitle:
-        "Bespoke websites and e-commerce stores engineered to perform, convert, and impress across all desktop, tablet, and mobile displays.",
+        "Professional WordPress websites designed to match your brand and business goals.",
       items: [
-        "Unique, purposeful UI/UX designed for your brand",
-        "Conversion-focused architecture and clear call-to-actions",
-        "Lightning-fast load times and SEO-friendly code structure",
+        "Custom websites and WooCommerce stores",
+        "Modern, responsive designs",
+        "User-friendly layouts and navigation",
+        "SEO-friendly website structure",
       ],
     },
     {
-      title: "Transparent Pricing & Fixed Estimates",
+      title: "Transparent Pricing",
       subtitle:
-        "No unexpected invoices or hidden surprise fees. We agree on a comprehensive, fixed project scope and price before any work begins.",
+        "Clear pricing and honest communication throughout every project.",
       items: [
-        "All-inclusive fixed project fee",
-        "Itemized milestones and clear deliverables",
-        "No recurring hidden platform lock-in fees",
+        "No hidden costs or unexpected charges",
+        "Clear quotes before starting",
+        "Solutions tailored to your budget",
+        "Regular project updates",
       ],
     },
     {
-      title: "Fast Turnaround Delivery Guarantee",
+      title: "Fast & Reliable Delivery",
       subtitle:
-        "Your new website or online store is guaranteed to go live within 7 to 10 business days once content and feedback are provided.",
+        "Efficient project management with a focus on quality and timely completion.",
       items: [
-        "Live deployment within 7-10 working days",
-        "Streamlined agile workflow with active updates",
-        "Immediate online presence ready for customers",
+        "Clear timelines and deadlines",
+        "Efficient development and troubleshooting",
+        "Thorough testing before delivery",
+        "Attention to detail and quality assurance",
       ],
     },
     {
-      title: "Ongoing Support & Proactive Maintenance",
+      title: "Support & Maintenance",
       subtitle:
-        "Even after launch, I keep your web assets running in peak condition with continuous monitoring, backups, and security updates.",
+        "Reliable technical support to keep your WordPress website secure and running smoothly.",
       items: [
-        "WordPress core, theme, and plugin security updates",
-        "Daily automated off-site cloud backups and uptime checks",
-        "Speed monitoring and database optimization",
-        "Priority technical assistance for content and layout changes",
+        "WordPress bug fixing and troubleshooting",
+        "Malware removal and hacked website recovery",
+        "Backdoor and malicious code removal",
+        "Website security, migration, and maintenance",
       ],
     },
   ];
@@ -66,7 +69,7 @@ export function ExpectationsSection({ hideDesktopSlot = false }: ExpectationsSec
             What can you expect from me?
           </h2>
           <p className="text-zinc-600 dark:text-zinc-400 text-sm leading-relaxed mb-8">
-            My approach combines strategic insight with modern visual design to create web solutions that deliver measurable business growth.
+            My approach combines technical expertise, creative development, and proactive problem-solving to build, improve, and secure WordPress websites.
           </p>
 
           <div className="border-t border-black/10 dark:border-white/10 mb-6 divide-y divide-black/10 dark:divide-white/10">
