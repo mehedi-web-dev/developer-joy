@@ -17,53 +17,6 @@ export interface ProjectCardData {
   liveUrl?: string;
 }
 
-const FALLBACK_JOY_PROJECTS: ProjectCardData[] = [
-  {
-    id: "1",
-    title: "Apex Logistics & Supply Chain",
-    badge: "WordPress & Enterprise Design",
-    subtitle:
-      "Enterprise corporate portal with interactive freight calculators, multilingual WPML support, and dynamic fleet tracking modules.",
-    image: "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?q=80&w=1200&auto=format&fit=crop",
-    slug: "apex-logistics",
-    technologies: ["WordPress", "Elementor Pro", "ACF Pro", "WPML", "PHP"],
-    liveUrl: "https://example.com/apex-logistics",
-  },
-  {
-    id: "2",
-    title: "Lumina Home & Architectural Decor",
-    badge: "WooCommerce & E-Commerce",
-    subtitle:
-      "High-converting lifestyle e-commerce store with custom Ajax instant search, product swatch configurator, and Stripe 1-click checkout.",
-    image: "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?q=80&w=1200&auto=format&fit=crop",
-    slug: "lumina-home",
-    technologies: ["WooCommerce", "WordPress", "Stripe API", "jQuery", "Tailwind CSS"],
-    liveUrl: "https://example.com/lumina-home",
-  },
-  {
-    id: "3",
-    title: "Salondor Luxury Salon & Booking",
-    badge: "Full-Stack Web App",
-    subtitle:
-      "Modern salon booking platform featuring real-time stylist schedule sync, automated SMS reminders, and client dashboard.",
-    image: "https://images.unsplash.com/photo-1560066984-138dadb4c035?q=80&w=1200&auto=format&fit=crop",
-    slug: "salondor-booking",
-    technologies: ["Next.js", "React", "TypeScript", "Tailwind CSS", "PostgreSQL"],
-    liveUrl: "https://example.com/salondor",
-  },
-  {
-    id: "4",
-    title: "EcoPulse Clean Energy SaaS",
-    badge: "Next.js & Frontend Engineering",
-    subtitle:
-      "Renewable energy analytics dashboard with live energy consumption metrics, solar yield estimations, and smooth Framer Motion data charts.",
-    image: "https://images.unsplash.com/photo-1497435334941-8c899ee9e8e9?q=80&w=1200&auto=format&fit=crop",
-    slug: "ecopulse-saas",
-    technologies: ["Next.js", "React", "Tailwind CSS", "Framer Motion", "Chart.js"],
-    liveUrl: "https://example.com/ecopulse",
-  },
-];
-
 /**
  * Single Stacking Card with Scroll-linked Stacking
  */
@@ -161,28 +114,57 @@ function StackingProjectCard({
 }
 
 export function ProjectsPreviewSection() {
-  const [projects, setProjects] = React.useState<ProjectCardData[]>(FALLBACK_JOY_PROJECTS);
+  const [projects, setProjects] = React.useState<ProjectCardData[]>([]);
+  const [loading, setLoading] = React.useState<boolean>(true);
 
   React.useEffect(() => {
-    getPublicProjects({ limit: 10 })
+    let isMounted = true;
+    setLoading(true);
+
+    // Fetch featured projects first
+    getPublicProjects({ limit: 10, featured: true })
       .then((res) => {
+        const items = res?.data;
+        if (Array.isArray(items) && items.length > 0) {
+          return res;
+        }
+        // Fallback: if no projects are flagged as featured yet, load published projects
+        return getPublicProjects({ limit: 6 });
+      })
+      .then((res) => {
+        if (!isMounted) return;
         if (res?.data && Array.isArray(res.data) && res.data.length > 0) {
-          const mapped: ProjectCardData[] = res.data.map((p) => ({
+          const published = res.data.filter((p) => p.status === "published" || !p.status);
+          const mapped: ProjectCardData[] = published.map((p) => ({
             id: p._id,
             title: p.title,
-            badge: p.category || "WordPress & Full-Stack",
+            badge: p.category || "WordPress Website",
             subtitle: p.shortDescription || p.description || "",
-            image: p.thumbnail || FALLBACK_JOY_PROJECTS[0].image,
+            image: p.thumbnail || "/developer-desk.jpg",
             slug: p.slug,
             technologies: Array.isArray(p.technologies) ? p.technologies : [],
             liveUrl: p.liveUrl,
           }));
           setProjects(mapped);
+        } else {
+          setProjects([]);
         }
       })
-      .catch(() => {
-        // keep fallback projects on network/API failure
+      .catch((err) => {
+        console.warn("Backend API unavailable for featured projects:", err?.message);
+        if (isMounted) {
+          setProjects([]);
+        }
+      })
+      .finally(() => {
+        if (isMounted) {
+          setLoading(false);
+        }
       });
+
+    return () => {
+      isMounted = false;
+    };
   }, []);
 
   return (
@@ -194,10 +176,10 @@ export function ProjectsPreviewSection() {
             Selected Works
           </span>
           <h2 className="text-3xl sm:text-5xl font-display font-extrabold text-zinc-900 dark:text-white tracking-tight mb-4">
-            Featured Projects ({projects.length})
+            Featured Projects {projects.length > 0 ? `(${projects.length})` : ""}
           </h2>
           <p className="text-zinc-600 dark:text-zinc-400 text-sm sm:text-base leading-relaxed">
-            These selected projects reflect my passion for combining strategy and creativity — delivering production-grade web applications, custom WordPress implementations, and e-commerce platforms.
+            These featured projects reflect my passion for combining strategy and creativity — delivering production-grade web applications, custom WordPress implementations, and e-commerce platforms.
           </p>
         </div>
         <Link
@@ -215,17 +197,39 @@ export function ProjectsPreviewSection() {
         </Link>
       </div>
 
-      {/* Sticky Stacking Cards Container: Renders ALL projects with 50/50 balance */}
-      <div className="relative w-full">
-        {projects.map((project, idx) => (
-          <StackingProjectCard
-            key={project.id}
-            project={project}
-            index={idx}
-            total={projects.length}
-          />
-        ))}
-      </div>
+      {/* Loading Skeleton */}
+      {loading ? (
+        <div className="w-full space-y-6">
+          <div className="animate-pulse rounded-[28px] sm:rounded-[36px] border border-black/10 dark:border-white/10 bg-black/5 dark:bg-white/5 h-[400px]" />
+        </div>
+      ) : projects.length === 0 ? (
+        <div className="text-center py-16 border border-dashed border-black/15 dark:border-white/15 rounded-3xl p-8 max-w-lg mx-auto">
+          <p className="text-base font-semibold text-zinc-800 dark:text-zinc-200 mb-2">
+            No Featured Projects Found
+          </p>
+          <p className="text-xs text-zinc-500 mb-6">
+            Projects marked as &ldquo;Featured Project&rdquo; in the Admin Dashboard will appear here automatically.
+          </p>
+          <Link
+            href="/admin/projects"
+            className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#c6ff00] text-black text-xs font-bold uppercase tracking-wider cursor-pointer"
+          >
+            Manage Projects in Admin
+          </Link>
+        </div>
+      ) : (
+        /* Sticky Stacking Cards Container: Renders featured projects with 50/50 balance */
+        <div className="relative w-full">
+          {projects.map((project, idx) => (
+            <StackingProjectCard
+              key={project.id}
+              project={project}
+              index={idx}
+              total={projects.length}
+            />
+          ))}
+        </div>
+      )}
 
       {/* View All Projects CTA */}
       <div className="mt-16 sm:mt-20 text-center">
