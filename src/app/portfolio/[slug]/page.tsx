@@ -19,6 +19,7 @@ import {
   Zap,
 } from "lucide-react";
 import ScrollReveal from "@/app/component/ScrollReveal";
+import ProjectGallery from "./ProjectGallery";
 import {
   getPublicProjects,
   getPublicProjectByIdOrSlug,
@@ -537,8 +538,8 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
           </div>
         </section>
 
-        {/* SECTION C: Project Gallery (if multi-image or showcase grid) */}
-        {galleryImages.length > 1 && (
+        {/* SECTION C: Project Gallery */}
+        {galleryImages.length > 0 && (
           <section className="mb-16 lg:mb-24">
             <ScrollReveal>
               <div className="mb-8">
@@ -551,19 +552,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
               </div>
             </ScrollReveal>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {galleryImages.map((imgUrl, idx) => (
-                <ScrollReveal key={idx} delay={idx * 0.1}>
-                  <div className="group relative aspect-video overflow-hidden rounded-2xl border border-divider bg-default-100 shadow-md">
-                    <img
-                      src={imgUrl}
-                      alt={`${project.title} Screenshot ${idx + 1}`}
-                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                    />
-                  </div>
-                </ScrollReveal>
-              ))}
-            </div>
+            <ProjectGallery images={galleryImages} projectTitle={project.title} />
           </section>
         )}
 

@@ -6,11 +6,12 @@ import { useRouter } from "next/navigation";
 import { createAdminProject } from "@/lib/api";
 import Link from "next/link";
 import ImageUpload from "@/app/admin/components/ImageUpload";
+import GalleryImagesUpload from "@/app/admin/components/GalleryImagesUpload";
 import {
   ArrowLeft,
   Plus,
   Sparkles,
-  Image as ImageIcon,
+  Images,
   ExternalLink,
   Code2,
   Globe,
@@ -21,7 +22,6 @@ import {
   RefreshCw,
   X,
   FileText,
-  Info,
 } from "lucide-react";
 
 // Helper to slugify string
@@ -79,6 +79,7 @@ export default function NewProjectPage() {
   const [shortDescription, setShortDescription] = useState("");
   const [description, setDescription] = useState("");
   const [thumbnail, setThumbnail] = useState("");
+  const [gallery, setGallery] = useState<string[]>([]);
   const [liveUrl, setLiveUrl] = useState("");
   const [githubUrl, setGithubUrl] = useState("");
   const [technologies, setTechnologies] = useState<string[]>([]);
@@ -182,6 +183,7 @@ export default function NewProjectPage() {
         description: description.trim(),
         shortDescription: shortDescription.trim() || undefined,
         thumbnail: thumbnail.trim(),
+        gallery,
         liveUrl: liveUrl.trim() || undefined,
         githubUrl: githubUrl.trim() || undefined,
         technologies,
@@ -199,9 +201,10 @@ export default function NewProjectPage() {
       } else {
         setGeneralError("Failed to create project. Please verify inputs.");
       }
-    } catch (err: any) {
+    } catch (err: unknown) {
       console.error(err);
-      setGeneralError(err?.message || "An error occurred while creating the project.");
+      const msg = err instanceof Error ? err.message : String(err);
+      setGeneralError(msg || "An error occurred while creating the project.");
     } finally {
       setLoading(false);
     }
@@ -482,6 +485,20 @@ export default function NewProjectPage() {
                 ))}
               </div>
             </div>
+          </div>
+
+          {/* Gallery Images Card */}
+          <div className="rounded-2xl border border-slate-800/80 bg-[#0B0F19]/90 p-6 sm:p-7 shadow-sm space-y-4">
+            <h3 className="text-sm font-bold uppercase tracking-wider text-[#0D8BFF] flex items-center gap-2">
+              <Images size={16} />
+              <span>Project Gallery Showcase</span>
+            </h3>
+
+            <GalleryImagesUpload
+              images={gallery}
+              onChange={setGallery}
+              disabled={loading}
+            />
           </div>
         </div>
 

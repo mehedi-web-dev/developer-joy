@@ -7,13 +7,13 @@ import { updateAdminProject, deleteAdminProject } from "@/lib/api";
 import { Project } from "@/types/project";
 import Link from "next/link";
 import ImageUpload from "@/app/admin/components/ImageUpload";
+import GalleryImagesUpload from "@/app/admin/components/GalleryImagesUpload";
 import {
   ArrowLeft,
   Save,
   Trash2,
   ExternalLink,
-  Sparkles,
-  Image as ImageIcon,
+  Images,
   Code2,
   Globe,
   Tag,
@@ -23,7 +23,6 @@ import {
   RefreshCw,
   X,
   FileText,
-  Info,
   Calendar,
 } from "lucide-react";
 
@@ -81,6 +80,9 @@ export default function EditForm({ project }: { project: Project }) {
   const [shortDescription, setShortDescription] = useState(project.shortDescription || "");
   const [description, setDescription] = useState(project.description || "");
   const [thumbnail, setThumbnail] = useState(project.thumbnail || "");
+  const [gallery, setGallery] = useState<string[]>(
+    Array.isArray(project.gallery) ? project.gallery : []
+  );
   const [liveUrl, setLiveUrl] = useState(project.liveUrl || "");
   const [githubUrl, setGithubUrl] = useState(project.githubUrl || "");
   const [technologies, setTechnologies] = useState<string[]>(project.technologies || []);
@@ -177,6 +179,7 @@ export default function EditForm({ project }: { project: Project }) {
         description: description.trim(),
         shortDescription: shortDescription.trim(),
         thumbnail: thumbnail.trim(),
+        gallery,
         liveUrl: liveUrl.trim(),
         githubUrl: githubUrl.trim(),
         technologies,
@@ -191,9 +194,10 @@ export default function EditForm({ project }: { project: Project }) {
       } else {
         setGeneralError("Failed to update project. Please verify inputs.");
       }
-    } catch (err: any) {
+    } catch (err: unknown) {
       console.error(err);
-      setGeneralError(err?.message || "An error occurred while saving the project.");
+      const msg = err instanceof Error ? err.message : String(err);
+      setGeneralError(msg || "An error occurred while saving the project.");
     } finally {
       setLoading(false);
     }
@@ -206,9 +210,10 @@ export default function EditForm({ project }: { project: Project }) {
       await deleteAdminProject(project._id);
       router.push("/admin/projects");
       router.refresh();
-    } catch (err: any) {
+    } catch (err: unknown) {
       console.error("Delete failed:", err);
-      setGeneralError(err?.message || "Failed to delete project.");
+      const msg = err instanceof Error ? err.message : String(err);
+      setGeneralError(msg || "Failed to delete project.");
       setShowDeleteModal(false);
     } finally {
       setIsDeleting(false);
@@ -515,6 +520,20 @@ export default function EditForm({ project }: { project: Project }) {
               </div>
             </div>
           </div>
+
+          {/* Gallery Images Card */}
+          <div className="rounded-2xl border border-slate-800/80 bg-[#0B0F19]/90 p-6 sm:p-7 shadow-sm space-y-4">
+            <h3 className="text-sm font-bold uppercase tracking-wider text-[#0D8BFF] flex items-center gap-2">
+              <Images size={16} />
+              <span>Project Gallery Showcase</span>
+            </h3>
+
+            <GalleryImagesUpload
+              images={gallery}
+              onChange={setGallery}
+              disabled={loading}
+            />
+          </div>
         </div>
 
         {/* Right Column: Media, Settings, Links */}
@@ -682,7 +701,7 @@ export default function EditForm({ project }: { project: Project }) {
                 <p className="mt-1 text-xs text-slate-400 leading-relaxed">
                   Are you sure you want to delete{" "}
                   <span className="font-semibold text-slate-200">
-                    "{project.title}"
+                    &ldquo;{project.title}&rdquo;
                   </span>
                   ? This action cannot be undone and will permanently remove this project from your database and portfolio.
                 </p>
