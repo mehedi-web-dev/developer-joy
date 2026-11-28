@@ -24,10 +24,10 @@ export function AboutSection({
             Bridging Creative Vision with Engineering Precision
           </h2>
           <p className="text-zinc-700 dark:text-zinc-300 text-sm sm:text-base leading-relaxed mb-4">
-            Over the past 5+ years, I have worked as a Senior WordPress Developer—delivering more than 450 successful projects for international businesses, creative agencies, and founders.
+            With 5+ years of experience as a WordPress Developer, I have successfully delivered 500+ projects for international businesses, creative agencies, and entrepreneurs.
           </p>
           <p className="text-zinc-600 dark:text-zinc-400 text-xs sm:text-sm leading-relaxed mb-8">
-            Whether building bespoke Elementor Pro layouts, high-converting WooCommerce stores, or lightning-fast web applications with Next.js, React, and TypeScript, my goal is always the same: clean, scalable code and designs that convert.
+            From custom Elementor Pro designs and high-converting WooCommerce stores to complex WordPress development and security solutions, my focus is always the same: clean development, professional design, and reliable results.
           </p>
 
           {/* Animated Counters Grid */}
@@ -42,7 +42,7 @@ export function AboutSection({
             </div>
             <div>
               <div className="text-3xl sm:text-5xl font-display font-extrabold text-[#65a30d] dark:text-[#c6ff00]">
-                <AnimatedCounter from={0} to={450} suffix="+" />
+                <AnimatedCounter from={0} to={500} suffix="+" />
               </div>
               <p className="text-[11px] sm:text-xs md:text-sm text-zinc-500 dark:text-zinc-400 font-medium mt-1">
                 Projects Delivered

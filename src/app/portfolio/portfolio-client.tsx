@@ -130,14 +130,14 @@ export function PortfolioClient() {
         </h1>
 
         <p className="text-zinc-600 dark:text-zinc-400 text-sm sm:text-base md:text-lg leading-relaxed max-w-2xl">
-          Explore published custom WordPress websites, WooCommerce platforms, bug fixes, malware cleanups, and modern web applications.
+          Explore over 500+ delivered WordPress websites, high-converting WooCommerce stores, malware removal case studies, and scalable modern web applications crafted with precision.
         </p>
 
         {/* Stats Pill Bar */}
         <div className="flex flex-wrap items-center gap-3 sm:gap-6 mt-8 pt-8 border-t border-black/10 dark:border-white/10 text-xs sm:text-sm font-medium text-zinc-700 dark:text-zinc-300">
           <div className="flex items-center gap-2">
             <span className="w-2.5 h-2.5 rounded-full bg-[#c6ff00] shadow-[0_0_8px_#c6ff00]" />
-            <span className="font-bold text-zinc-900 dark:text-white">450+</span> Delivered Projects
+            <span className="font-bold text-zinc-900 dark:text-white">500+</span> Delivered Projects
           </div>
           <div className="flex items-center gap-2">
             <span className="w-2.5 h-2.5 rounded-full bg-[#c6ff00] shadow-[0_0_8px_#c6ff00]" />

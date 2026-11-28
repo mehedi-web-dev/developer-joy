@@ -102,7 +102,7 @@ export function ReviewsSection() {
               ))}
             </div>
             <h3 className="text-2xl sm:text-3xl font-display font-extrabold tracking-tight text-black">
-              Over {reviews.length > 4 ? `${reviews.length}+` : "450+"} 5-Star Reviews Worldwide
+              Over {reviews.length > 4 ? `${reviews.length}+` : "500+"} 5-Star Reviews Worldwide
             </h3>
           </div>
           <p className="text-xs font-bold uppercase tracking-wider text-black/60 mt-6">

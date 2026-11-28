@@ -237,7 +237,7 @@ export function ProjectsPreviewSection() {
           href="/portfolio"
           className="inline-flex items-center gap-3 px-8 py-4 rounded-full bg-zinc-900 dark:bg-white hover:bg-[#c6ff00] dark:hover:bg-[#c6ff00] text-white dark:text-black hover:text-black font-semibold text-sm transition-all duration-300 shadow-xl group cursor-pointer"
         >
-          <span>Explore All Projects &amp; Case Studies (450+)</span>
+          <span>Explore All Projects &amp; Case Studies (500+)</span>
           <ArrowUpRight className="w-4 h-4 stroke-[2.5] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
         </Link>
       </div>
