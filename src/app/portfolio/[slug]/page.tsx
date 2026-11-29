@@ -245,7 +245,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
 
             <Link
               href="/portfolio"
-              className="inline-flex items-center gap-1.5 rounded-lg border border-divider bg-default-100/50 px-3.5 py-1.5 text-xs font-medium text-foreground hover:border-primary/40 hover:text-primary transition-colors"
+              className="inline-flex items-center gap-1.5 rounded-full border border-divider bg-default-100/50 px-4 py-1.5 text-xs font-semibold text-foreground hover:border-[#c6ff00]/60 hover:text-[#65a30d] dark:hover:text-[#c6ff00] hover:-translate-y-0.5 transition-all duration-300"
             >
               <ArrowLeft size={13} />
               <span>Back to All Projects</span>
@@ -288,7 +288,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
                     href={project.liveUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-xl bg-primary px-6 py-3 text-sm font-bold text-black shadow-lg shadow-primary/25 hover:bg-primary/90 hover:text-black transition-all cursor-pointer"
+                    className="inline-flex items-center gap-2 rounded-full bg-[#c6ff00] hover:bg-[#d4ff33] px-7 py-3.5 text-xs sm:text-sm font-bold text-black uppercase tracking-wider shadow-lg shadow-[#c6ff00]/20 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-[#c6ff00]/35 active:translate-y-0 active:scale-[0.98] transition-all duration-300 cursor-pointer"
                   >
                     <Globe size={16} />
                     <span>Visit Live Website</span>
@@ -301,7 +301,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
                     href={project.githubUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-xl border border-divider bg-default-100/60 px-5 py-3 text-sm font-semibold text-foreground hover:border-primary/40 hover:text-primary transition-colors"
+                    className="inline-flex items-center gap-2 rounded-full border border-divider bg-default-100/60 px-6 py-3.5 text-xs sm:text-sm font-bold text-foreground hover:border-[#c6ff00]/60 hover:text-[#65a30d] dark:hover:text-[#c6ff00] hover:-translate-y-0.5 transition-all duration-300"
                   >
                     <Code2 size={16} />
                     <span>View Repository</span>
@@ -525,7 +525,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
                       href={project.liveUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex w-full items-center justify-center gap-2 rounded-xl bg-primary px-4 py-3 text-xs font-bold text-black shadow-lg shadow-primary/20 hover:bg-primary/90 hover:text-black transition-all cursor-pointer"
+                      className="flex w-full items-center justify-center gap-2 rounded-full bg-[#c6ff00] hover:bg-[#d4ff33] px-5 py-3 text-xs font-bold text-black uppercase tracking-wider shadow-lg shadow-[#c6ff00]/20 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-[#c6ff00]/35 active:translate-y-0 active:scale-[0.98] transition-all duration-300 cursor-pointer"
                     >
                       <Globe size={14} />
                       <span>Launch Live Website</span>
@@ -738,7 +738,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
             <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
               <Link
                 href="/contact"
-                className="inline-flex items-center gap-2 rounded-xl bg-primary px-7 py-3.5 text-sm font-bold text-black shadow-lg shadow-primary/25 hover:bg-primary/90 hover:text-black transition-all"
+                className="inline-flex items-center gap-2 rounded-full bg-[#c6ff00] hover:bg-[#d4ff33] px-8 py-4 text-xs sm:text-sm font-bold text-black uppercase tracking-wider shadow-lg shadow-[#c6ff00]/20 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-[#c6ff00]/35 active:translate-y-0 active:scale-[0.98] transition-all duration-300"
               >
                 <span>Book a Consultation</span>
                 <ArrowRight size={16} />
@@ -746,7 +746,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
 
               <Link
                 href="/portfolio"
-                className="inline-flex items-center gap-2 rounded-xl border border-divider bg-default-100/60 px-6 py-3.5 text-sm font-semibold text-foreground hover:border-primary/40 hover:text-primary transition-colors"
+                className="inline-flex items-center gap-2 rounded-full border border-divider bg-default-100/60 px-7 py-4 text-xs sm:text-sm font-bold text-foreground hover:border-[#c6ff00]/60 hover:text-[#65a30d] dark:hover:text-[#c6ff00] hover:-translate-y-0.5 transition-all duration-300"
               >
                 <span>View All Work</span>
               </Link>

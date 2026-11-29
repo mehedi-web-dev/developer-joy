@@ -225,14 +225,14 @@ export function PortfolioClient() {
                 setActiveCategory("All Projects");
                 setSearchQuery("");
               }}
-              className="px-6 py-2.5 rounded-full bg-[#c6ff00] text-black text-xs font-bold uppercase tracking-wider cursor-pointer"
+              className="px-6 py-2.5 rounded-full bg-[#c6ff00] hover:bg-[#d4ff33] text-black text-xs font-bold uppercase tracking-wider shadow-lg shadow-[#c6ff00]/20 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-[#c6ff00]/35 active:translate-y-0 active:scale-[0.98] transition-all duration-300 cursor-pointer"
             >
               Reset Filters
             </button>
           ) : (
             <Link
               href="/admin/projects/new"
-              className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#c6ff00] text-black text-xs font-bold uppercase tracking-wider cursor-pointer"
+              className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#c6ff00] hover:bg-[#d4ff33] text-black text-xs font-bold uppercase tracking-wider shadow-lg shadow-[#c6ff00]/20 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-[#c6ff00]/35 active:translate-y-0 active:scale-[0.98] transition-all duration-300 cursor-pointer"
             >
               Add Project via Admin
             </Link>
@@ -397,7 +397,7 @@ export function PortfolioClient() {
               href="https://wa.me/8801610186886"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#c6ff00] hover:bg-[#d4ff33] text-black font-semibold text-xs uppercase tracking-wider transition-all cursor-pointer shadow-lg"
+              className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#c6ff00] hover:bg-[#d4ff33] text-black font-bold text-xs uppercase tracking-wider shadow-lg shadow-[#c6ff00]/20 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-[#c6ff00]/35 active:translate-y-0 active:scale-[0.98] transition-all duration-300 cursor-pointer"
             >
               <WhatsAppIcon className="w-4 h-4" />
               <span>WhatsApp: +880 1610-186886</span>

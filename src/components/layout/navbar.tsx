@@ -10,7 +10,6 @@ export function Navbar() {
   const [isOpen, setIsOpen] = React.useState(false);
   const [scrolled, setScrolled] = React.useState(false);
   const [hoveredLink, setHoveredLink] = React.useState<string | null>(null);
-  const [contactHovered, setContactHovered] = React.useState(false);
   const navRef = React.useRef<HTMLDivElement>(null);
   const pathname = usePathname();
 
@@ -132,34 +131,13 @@ export function Navbar() {
             })}
           </div>
 
-          {/* Contact Button with Corner-Expanding Lime Circle Fill */}
+          {/* Contact Button */}
           <Link
             href="/#contact"
             onClick={(e) => handleLinkClick(e, "/#contact")}
-            onMouseEnter={() => setContactHovered(true)}
-            onMouseLeave={() => setContactHovered(false)}
-            className="relative flex items-center justify-center h-9 px-6 rounded-full bg-black dark:bg-white text-white dark:text-black text-xs font-semibold tracking-wide transition-all shadow-md ml-1 overflow-hidden select-none cursor-pointer group"
+            className="inline-flex items-center justify-center h-9 px-6 rounded-full bg-[#c6ff00] hover:bg-[#d4ff33] text-black font-bold text-xs uppercase tracking-wider shadow-lg shadow-[#c6ff00]/20 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-[#c6ff00]/35 active:translate-y-0 active:scale-[0.98] transition-all duration-300 ml-1 select-none cursor-pointer"
           >
-            {/* Expanding Circle Fill from Bottom-Left Corner */}
-            <motion.div
-              initial={false}
-              animate={{
-                scale: contactHovered ? 9 : 0,
-              }}
-              transition={{
-                type: "spring",
-                stiffness: 400,
-                damping: 30,
-              }}
-              style={{
-                originX: 0,
-                originY: 1,
-              }}
-              className="absolute -bottom-1 -left-1 w-5 h-5 rounded-full bg-[#c6ff00] pointer-events-none z-0"
-            />
-            <span className="relative z-10 font-semibold text-white dark:text-black group-hover:text-black transition-colors">
-              Contact
-            </span>
+            Contact
           </Link>
         </motion.nav>
 
@@ -236,7 +214,7 @@ export function Navbar() {
                 <Link
                   href="/#contact"
                   onClick={(e) => handleLinkClick(e, "/#contact")}
-                  className="mt-2 w-full text-center py-2.5 rounded-full bg-black dark:bg-white text-white dark:text-black font-semibold text-xs"
+                  className="mt-2 w-full inline-flex items-center justify-center py-2.5 rounded-full bg-[#c6ff00] hover:bg-[#d4ff33] text-black font-bold text-xs uppercase tracking-wider shadow-lg shadow-[#c6ff00]/20 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-[#c6ff00]/35 active:translate-y-0 active:scale-[0.98] transition-all duration-300 cursor-pointer"
                 >
                   Contact
                 </Link>

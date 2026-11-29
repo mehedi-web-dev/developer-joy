@@ -147,7 +147,7 @@ export function ContactSection() {
                 <button
                   type="button"
                   onClick={() => setSubmitted(false)}
-                  className="mt-6 px-6 py-2.5 rounded-full bg-[#c6ff00] text-black font-semibold text-xs uppercase tracking-wider hover:bg-[#d4ff33] transition-colors cursor-pointer"
+                  className="mt-6 px-6 py-2.5 rounded-full bg-[#c6ff00] hover:bg-[#d4ff33] text-black font-bold text-xs uppercase tracking-wider shadow-lg shadow-[#c6ff00]/20 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-[#c6ff00]/35 active:translate-y-0 active:scale-[0.98] transition-all duration-300 cursor-pointer"
                 >
                   Send another message
                 </button>
@@ -263,11 +263,11 @@ export function ContactSection() {
                 </div>
 
                 <motion.button
-                  whileHover={{ scale: 1.01 }}
-                  whileTap={{ scale: 0.99 }}
+                  whileHover={{ y: -2 }}
+                  whileTap={{ scale: 0.98 }}
                   type="submit"
                   disabled={loading}
-                  className="w-full py-4 rounded-xl bg-[#c6ff00] hover:bg-[#d4ff33] text-black font-display font-extrabold text-base tracking-wide flex items-center justify-center gap-2 transition-colors shadow-lg shadow-[#c6ff00]/20 disabled:opacity-60 cursor-pointer"
+                  className="w-full py-4 rounded-full bg-[#c6ff00] hover:bg-[#d4ff33] text-black font-bold text-sm uppercase tracking-wider flex items-center justify-center gap-2 shadow-lg shadow-[#c6ff00]/20 hover:shadow-xl hover:shadow-[#c6ff00]/35 transition-all duration-300 disabled:opacity-60 cursor-pointer"
                 >
                   {loading ? (
                     <span className="inline-block w-5 h-5 border-2 border-black border-t-transparent rounded-full animate-spin" />

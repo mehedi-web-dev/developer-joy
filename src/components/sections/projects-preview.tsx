@@ -191,7 +191,7 @@ export function ProjectsPreviewSection() {
               window.history.replaceState(null, "", "/#contact");
             }
           }}
-          className="px-7 py-3 rounded-full bg-[#c6ff00] hover:bg-[#d4ff33] text-black font-semibold text-xs uppercase tracking-wider transition-all self-start sm:self-auto shadow-lg shadow-[#c6ff00]/20 whitespace-nowrap cursor-pointer"
+          className="px-7 py-3 rounded-full bg-[#c6ff00] hover:bg-[#d4ff33] text-black font-bold text-xs uppercase tracking-wider shadow-lg shadow-[#c6ff00]/20 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-[#c6ff00]/35 active:translate-y-0 active:scale-[0.98] transition-all duration-300 self-start sm:self-auto whitespace-nowrap cursor-pointer"
         >
           Start a Project
         </Link>
@@ -212,7 +212,7 @@ export function ProjectsPreviewSection() {
           </p>
           <Link
             href="/admin/projects"
-            className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#c6ff00] text-black text-xs font-bold uppercase tracking-wider cursor-pointer"
+            className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#c6ff00] hover:bg-[#d4ff33] text-black text-xs font-bold uppercase tracking-wider shadow-lg shadow-[#c6ff00]/20 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-[#c6ff00]/35 active:translate-y-0 active:scale-[0.98] transition-all duration-300 cursor-pointer"
           >
             Manage Projects in Admin
           </Link>
@@ -235,7 +235,7 @@ export function ProjectsPreviewSection() {
       <div className="mt-16 sm:mt-20 text-center">
         <Link
           href="/portfolio"
-          className="inline-flex items-center gap-3 px-8 py-4 rounded-full bg-zinc-900 dark:bg-white hover:bg-[#c6ff00] dark:hover:bg-[#c6ff00] text-white dark:text-black hover:text-black font-semibold text-sm transition-all duration-300 shadow-xl group cursor-pointer"
+          className="inline-flex items-center gap-3 px-8 py-4 rounded-full bg-[#c6ff00] hover:bg-[#d4ff33] text-black font-bold text-xs sm:text-sm uppercase tracking-wider shadow-lg shadow-[#c6ff00]/20 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-[#c6ff00]/35 active:translate-y-0 active:scale-[0.98] transition-all duration-300 group cursor-pointer"
         >
           <span>Explore All Projects &amp; Case Studies (500+)</span>
           <ArrowUpRight className="w-4 h-4 stroke-[2.5] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />

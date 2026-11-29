@@ -68,7 +68,7 @@ export function AboutSection({
                   window.history.replaceState(null, "", "/#contact");
                 }
               }}
-              className="px-6 py-3 rounded-full bg-[#c6ff00] hover:bg-[#d4ff33] text-black font-semibold text-xs uppercase tracking-wider transition-all flex items-center gap-2 cursor-pointer"
+              className="px-6 py-3 rounded-full bg-[#c6ff00] hover:bg-[#d4ff33] text-black font-bold text-xs uppercase tracking-wider shadow-lg shadow-[#c6ff00]/20 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-[#c6ff00]/35 active:translate-y-0 active:scale-[0.98] transition-all duration-300 flex items-center gap-2 cursor-pointer"
             >
               <span>Let&apos;s Connect</span>
               <ChevronRight className="w-4 h-4" />

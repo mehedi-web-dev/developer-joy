@@ -169,7 +169,7 @@ export default async function ServicesPage() {
                 <div className="mt-9 flex flex-col items-center justify-center gap-4 sm:flex-row lg:justify-start">
                   <Link
                     href="/contact"
-                    className="group inline-flex w-full items-center justify-center gap-3 rounded-full bg-primary px-8 py-4 text-sm font-semibold text-primary-foreground shadow-xl shadow-primary/20 transition-all duration-300 hover:-translate-y-1 hover:bg-accent-hover hover:shadow-primary/40 sm:w-auto"
+                    className="group inline-flex w-full items-center justify-center gap-3 rounded-full bg-[#c6ff00] hover:bg-[#d4ff33] px-8 py-4 text-xs sm:text-sm font-bold text-black uppercase tracking-wider shadow-lg shadow-[#c6ff00]/20 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-[#c6ff00]/35 active:translate-y-0 active:scale-[0.98] transition-all duration-300 sm:w-auto"
                   >
                     Start a Project
                     <ArrowUpRight
@@ -180,7 +180,7 @@ export default async function ServicesPage() {
 
                   <Link
                     href="/portfolio"
-                    className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-divider bg-default-100/50 px-8 py-4 text-sm font-semibold text-foreground backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:border-primary/50 hover:bg-default-100 sm:w-auto"
+                    className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-divider bg-default-100/50 px-8 py-4 text-xs sm:text-sm font-bold text-foreground hover:border-[#c6ff00]/60 hover:text-[#65a30d] dark:hover:text-[#c6ff00] hover:-translate-y-0.5 transition-all duration-300 sm:w-auto"
                   >
                     View Portfolio
                   </Link>
@@ -585,7 +585,7 @@ export default async function ServicesPage() {
                 <div className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
                   <Link
                     href="/contact"
-                    className="group inline-flex w-full items-center justify-center gap-3 rounded-full bg-primary px-8 py-4 text-sm font-semibold text-primary-foreground shadow-xl shadow-primary/20 transition-all duration-300 hover:-translate-y-1 hover:bg-accent-hover hover:shadow-primary/40 sm:w-auto"
+                    className="group inline-flex w-full items-center justify-center gap-3 rounded-full bg-[#c6ff00] hover:bg-[#d4ff33] px-8 py-4 text-xs sm:text-sm font-bold text-black uppercase tracking-wider shadow-lg shadow-[#c6ff00]/20 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-[#c6ff00]/35 active:translate-y-0 active:scale-[0.98] transition-all duration-300 sm:w-auto"
                   >
                     Start a Project
                     <ArrowUpRight
@@ -596,7 +596,7 @@ export default async function ServicesPage() {
 
                   <Link
                     href="/portfolio"
-                    className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-divider bg-default-100/50 px-8 py-4 text-sm font-semibold text-foreground backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:border-primary/50 hover:bg-default-100 sm:w-auto"
+                    className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-divider bg-default-100/50 px-8 py-4 text-xs sm:text-sm font-bold text-foreground hover:border-[#c6ff00]/60 hover:text-[#65a30d] dark:hover:text-[#c6ff00] hover:-translate-y-0.5 transition-all duration-300 sm:w-auto"
                   >
                     View Portfolio
                   </Link>
