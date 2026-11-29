@@ -43,12 +43,12 @@
 
 .dark,
 [data-theme="dark"] {
-  /* Colors - Dark Theme matching Framer Dark exactly (depalm.framer.ai) */
-  --background: #0f0f0f;
+  /* Colors - Pure Black Dark Theme (#000000) */
+  --background: #000000;
   --foreground: #ffffff;
-  --surface: #1a1a1b;
-  --surface-hover: #222224;
-  --surface-subtle: #141415;
+  --surface: #0a0a0b;
+  --surface-hover: #141416;
+  --surface-subtle: #050506;
   --border: rgba(255, 255, 255, 0.08);
   --border-subtle: rgba(255, 255, 255, 0.04);
   --primary: #c6ff00;
@@ -61,19 +61,19 @@
   --accent-foreground: #000000;
   --muted: #b5b5b5;
   --muted-foreground: #8f8f8f;
-  --card: #1a1a1b;
+  --card: #0a0a0b;
   --card-foreground: #ffffff;
   --card-border: rgba(255, 255, 255, 0.08);
 
   /* Glassmorphism */
-  --glass-bg: rgba(26, 26, 27, 0.85);
+  --glass-bg: rgba(10, 10, 11, 0.85);
   --glass-border: rgba(255, 255, 255, 0.08);
-  --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.6);
+  --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.8);
 
   /* Shadows */
-  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.4);
-  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.5);
-  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.6);
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.6);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.7);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.8);
   --shadow-glow: 0 0 25px -3px rgba(198, 255, 0, 0.3);
 }
 
@@ -152,6 +152,10 @@ html {
   scroll-behavior: smooth;
   scroll-padding-top: 5rem;
   color-scheme: light dark;
+}
+
+html.dark {
+  background-color: #000000;
 }
 
 body {
