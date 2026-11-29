@@ -21,14 +21,51 @@ export function ContactSection() {
   });
   const [submitted, setSubmitted] = React.useState(false);
   const [loading, setLoading] = React.useState(false);
+  const [error, setError] = React.useState<string | null>(null);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
-    setTimeout(() => {
-      setLoading(false);
+    setError(null);
+
+    const payload = {
+      name: formData.name,
+      email: formData.email,
+      subject: `Project Inquiry: ${formData.service || "Web Development"}`,
+      service: formData.service || "Web Development",
+      message: `Phone / WhatsApp: ${formData.phone || "N/A"}\n\nClient Project Brief:\n${formData.message}`,
+    };
+
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+
+      const data = await res.json();
+
+      if (!res.ok || !data.success) {
+        throw new Error(data.message || "Failed to send message. Please try again or reach out on WhatsApp.");
+      }
+
       setSubmitted(true);
-    }, 800);
+      setFormData({
+        name: "",
+        email: "",
+        phone: "",
+        service: "",
+        message: "",
+      });
+    } catch (err: unknown) {
+      setError(
+        err instanceof Error
+          ? err.message
+          : "Failed to send message. Please try again or contact via WhatsApp."
+      );
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -261,6 +298,12 @@ export function ContactSection() {
                     className="w-full bg-zinc-50 dark:bg-[#1b1c20] border border-black/15 dark:border-white/10 rounded-xl px-4 py-3 text-zinc-900 dark:text-white placeholder-zinc-400 dark:placeholder-zinc-500 focus:outline-none focus:border-[#65a30d] dark:focus:border-[#c6ff00] focus:ring-1 focus:ring-[#c6ff00] transition-colors resize-none"
                   />
                 </div>
+
+                {error && (
+                  <div className="p-4 rounded-2xl bg-red-500/10 border border-red-500/20 text-red-500 text-xs sm:text-sm font-medium">
+                    {error}
+                  </div>
+                )}
 
                 <motion.button
                   whileHover={{ y: -2 }}
