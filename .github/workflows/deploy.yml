@@ -1,0 +1,50 @@
+name: Deploy Frontend to cPanel
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build Next.js standalone bundle
+        env:
+          NEXT_PUBLIC_API_URL: https://api.developerjoy.space
+          NEXT_PUBLIC_APP_URL: https://developerjoy.space
+        run: npm run build || npm run build
+
+      - name: Prepare standalone package for cPanel Passenger
+        run: |
+          cp -r .next/static .next/standalone/.next/static
+          if [ -d "public" ]; then cp -r public .next/standalone/public; fi
+          mkdir -p .next/standalone/tmp
+          echo "deployed-${{ github.sha }}-$(date -u +%Y%m%dT%H%M%SZ)" > .next/standalone/tmp/restart.txt
+
+      - name: Deploy standalone bundle via FTP
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          local-dir: ./.next/standalone/
+          server-dir: /developerjoy-frontend/
+          exclude: |
+            **/.git*
+            **/.git*/**
+            **/.env*
