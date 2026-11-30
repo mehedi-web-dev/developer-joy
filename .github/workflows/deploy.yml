@@ -53,18 +53,18 @@ jobs:
             --data-urlencode "user=${CP_USER}" \
             --data-urlencode "pass=${CP_PASS}" \
             "https://${CP_HOST}:2083/login/?login_only=1")
-          TOKEN=$(node -e "const d=JSON.parse(process.argv[1]); if(!d.security_token){console.error('Login failed'); process.exit(1);} console.log(d.security_token);" "$LOGIN_RES")
+          TOKEN=$(printf '%s' "$LOGIN_RES" | node -e "const d=JSON.parse(require('fs').readFileSync(0,'utf8')); if(!d.security_token){console.error('Login failed'); process.exit(1);} console.log(d.security_token);")
 
           UPLOAD_RES=$(curl -s -k -b /tmp/cp_cookie.txt \
             -F "dir=/home/${CP_USER}/developerjoy-frontend" \
             -F "overwrite=1" \
             -F "file-1=@standalone.zip" \
             "https://${CP_HOST}:2083${TOKEN}/execute/Fileman/upload_files")
-          node -e "const d=JSON.parse(process.argv[1]); if(d.status!==1){console.error(d); process.exit(1);}" "$UPLOAD_RES"
+          printf '%s' "$UPLOAD_RES" | node -e "const d=JSON.parse(require('fs').readFileSync(0,'utf8')); if(d.status!==1){console.error(d); process.exit(1);}"
 
           EXTRACT_RES=$(curl -s -k -b /tmp/cp_cookie.txt \
             "https://${CP_HOST}:2083${TOKEN}/json-api/cpanel?cpanel_jsonapi_apiversion=2&cpanel_jsonapi_module=Fileman&cpanel_jsonapi_func=fileop&op=extract&sourcefiles=/home/${CP_USER}/developerjoy-frontend/standalone.zip&destfiles=/home/${CP_USER}/developerjoy-frontend")
-          node -e "const d=JSON.parse(process.argv[1]); if(d.cpanelresult?.data?.[0]?.result!==1){console.error(d); process.exit(1);}" "$EXTRACT_RES"
+          printf '%s' "$EXTRACT_RES" | node -e "const d=JSON.parse(require('fs').readFileSync(0,'utf8')); if(d.cpanelresult?.data?.[0]?.result!==1){console.error(d); process.exit(1);}"
 
           curl -s -k -b /tmp/cp_cookie.txt \
             "https://${CP_HOST}:2083${TOKEN}/json-api/cpanel?cpanel_jsonapi_apiversion=2&cpanel_jsonapi_module=Fileman&cpanel_jsonapi_func=fileop&op=unlink&sourcefiles=/home/${CP_USER}/developerjoy-frontend/standalone.zip" > /dev/null
