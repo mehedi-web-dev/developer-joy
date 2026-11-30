@@ -6,6 +6,10 @@ on:
       - main
   workflow_dispatch:
 
+concurrency:
+  group: deploy-frontend
+  cancel-in-progress: true
+
 jobs:
   build-and-deploy:
     runs-on: ubuntu-latest
@@ -29,22 +33,39 @@ jobs:
           NEXT_PUBLIC_APP_URL: https://developerjoy.space
         run: npm run build || npm run build
 
-      - name: Prepare standalone package for cPanel Passenger
+      - name: Package standalone bundle for cPanel Passenger
         run: |
           cp -r .next/static .next/standalone/.next/static
           if [ -d "public" ]; then cp -r public .next/standalone/public; fi
           mkdir -p .next/standalone/tmp
           echo "deployed-${{ github.sha }}-$(date -u +%Y%m%dT%H%M%SZ)" > .next/standalone/tmp/restart.txt
+          cd .next/standalone
+          zip -rq ../../standalone.zip .
 
-      - name: Deploy standalone bundle via FTP
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
-        with:
-          server: ${{ secrets.FTP_SERVER }}
-          username: ${{ secrets.FTP_USERNAME }}
-          password: ${{ secrets.FTP_PASSWORD }}
-          local-dir: ./.next/standalone/
-          server-dir: /developerjoy-frontend/
-          exclude: |
-            **/.git*
-            **/.git*/**
-            **/.env*
+      - name: Upload and extract bundle on cPanel
+        env:
+          CP_HOST: ${{ secrets.FTP_SERVER }}
+          CP_USER: ${{ secrets.FTP_USERNAME }}
+          CP_PASS: ${{ secrets.FTP_PASSWORD }}
+        run: |
+          set -e
+          LOGIN_RES=$(curl -s -k -c /tmp/cp_cookie.txt \
+            --data-urlencode "user=${CP_USER}" \
+            --data-urlencode "pass=${CP_PASS}" \
+            "https://${CP_HOST}:2083/login/?login_only=1")
+          TOKEN=$(node -e "const d=JSON.parse(process.argv[1]); if(!d.security_token){console.error('Login failed'); process.exit(1);} console.log(d.security_token);" "$LOGIN_RES")
+
+          UPLOAD_RES=$(curl -s -k -b /tmp/cp_cookie.txt \
+            -F "dir=/home/${CP_USER}/developerjoy-frontend" \
+            -F "overwrite=1" \
+            -F "file-1=@standalone.zip" \
+            "https://${CP_HOST}:2083${TOKEN}/execute/Fileman/upload_files")
+          node -e "const d=JSON.parse(process.argv[1]); if(d.status!==1){console.error(d); process.exit(1);}" "$UPLOAD_RES"
+
+          EXTRACT_RES=$(curl -s -k -b /tmp/cp_cookie.txt \
+            "https://${CP_HOST}:2083${TOKEN}/json-api/cpanel?cpanel_jsonapi_apiversion=2&cpanel_jsonapi_module=Fileman&cpanel_jsonapi_func=fileop&op=extract&sourcefiles=/home/${CP_USER}/developerjoy-frontend/standalone.zip&destfiles=/home/${CP_USER}/developerjoy-frontend")
+          node -e "const d=JSON.parse(process.argv[1]); if(d.cpanelresult?.data?.[0]?.result!==1){console.error(d); process.exit(1);}" "$EXTRACT_RES"
+
+          curl -s -k -b /tmp/cp_cookie.txt \
+            "https://${CP_HOST}:2083${TOKEN}/json-api/cpanel?cpanel_jsonapi_apiversion=2&cpanel_jsonapi_module=Fileman&cpanel_jsonapi_func=fileop&op=unlink&sourcefiles=/home/${CP_USER}/developerjoy-frontend/standalone.zip" > /dev/null
+          echo "Successfully deployed and restarted developerjoy-frontend!"
