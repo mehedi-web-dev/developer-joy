@@ -176,7 +176,7 @@ export function ProjectsPreviewSection() {
             Selected Works
           </span>
           <h2 className="text-3xl sm:text-5xl font-display font-extrabold text-zinc-900 dark:text-white tracking-tight mb-4">
-            Featured Projects {projects.length > 0 ? `(${projects.length})` : ""}
+            Featured Projects
           </h2>
           <p className="text-zinc-600 dark:text-zinc-400 text-sm sm:text-base leading-relaxed">
             These featured projects reflect my passion for combining strategy and creativity — delivering production-grade web applications, custom WordPress implementations, and e-commerce platforms.
