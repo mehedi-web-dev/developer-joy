@@ -256,7 +256,7 @@ export default function EditForm({ project }: { project: Project }) {
             <span>•</span>
             <span className="flex items-center gap-1">
               <Calendar size={12} className="text-slate-500" />
-              <span>Created {new Date(project.createdAt).toLocaleDateString()}</span>
+              <span>Created {new Date(project.createdAt).toLocaleDateString("en-US", { timeZone: "UTC" })}</span>
             </span>
           </p>
         </div>

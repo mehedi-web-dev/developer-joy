@@ -488,7 +488,7 @@ export default function ProjectsTable({
                     <td className="px-5 py-3.5 text-slate-400 whitespace-nowrap">
                       <div className="flex items-center gap-1.5">
                         <Calendar size={12} className="text-slate-500" />
-                        <span>{new Date(p.createdAt).toLocaleDateString()}</span>
+                        <span>{new Date(p.createdAt).toLocaleDateString("en-US", { timeZone: "UTC" })}</span>
                       </div>
                     </td>
 
@@ -584,7 +584,7 @@ export default function ProjectsTable({
                 <div>
                   <div className="flex items-center justify-between text-[11px] text-slate-400 mb-1">
                     <span className="font-medium text-[#0D8BFF]">{p.category}</span>
-                    <span>{new Date(p.createdAt).toLocaleDateString()}</span>
+                    <span>{new Date(p.createdAt).toLocaleDateString("en-US", { timeZone: "UTC" })}</span>
                   </div>
                   <h4 className="font-bold text-slate-100 text-sm group-hover:text-[#0D8BFF] transition-colors line-clamp-1">
                     {p.title}

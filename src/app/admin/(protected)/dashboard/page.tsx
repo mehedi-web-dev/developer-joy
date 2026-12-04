@@ -318,10 +318,11 @@ export default async function AdminDashboardPage() {
                             <span>•</span>
                             <span className="inline-flex items-center gap-1">
                               <Calendar size={11} className="text-slate-500" />
-                              {new Date(project.createdAt).toLocaleDateString(undefined, {
+                              {new Date(project.createdAt).toLocaleDateString("en-US", {
                                 month: "short",
                                 day: "numeric",
                                 year: "numeric",
+                                timeZone: "UTC",
                               })}
                             </span>
                           </div>
@@ -390,7 +391,7 @@ export default async function AdminDashboardPage() {
                       </p>
                       <p className="text-[11px] text-slate-500 mt-0.5">
                         Status: <span className="capitalize">{p.status}</span> ·{" "}
-                        {new Date(p.updatedAt || p.createdAt).toLocaleString()}
+                        {new Date(p.updatedAt || p.createdAt).toLocaleString("en-US", { timeZone: "UTC" })}
                       </p>
                     </div>
                   </li>

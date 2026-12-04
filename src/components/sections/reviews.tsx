@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { Star, ShieldCheck, ExternalLink } from "lucide-react";
+import { Star, ShieldCheck } from "lucide-react";
 import { getPublicTestimonials } from "@/lib/api";
 import type { Testimonial } from "@/types/cms";
 
@@ -179,17 +179,6 @@ export function ReviewsSection() {
                     <p className="text-[11px] text-zinc-500 dark:text-zinc-400 truncate">{rev.role}</p>
                   </div>
                 </div>
-                {rev.clientUrl && (
-                  <a
-                    href={rev.clientUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-zinc-400 hover:text-[#65a30d] dark:hover:text-[#c6ff00] shrink-0"
-                    aria-label="Visit client website"
-                  >
-                    <ExternalLink className="w-3.5 h-3.5" />
-                  </a>
-                )}
               </div>
             </div>
           ))}

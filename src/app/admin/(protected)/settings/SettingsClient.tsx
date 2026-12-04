@@ -286,7 +286,7 @@ export default function SettingsClient({
                 </span>
                 <p className="text-[11px] text-slate-500">
                   {health?.timestamp
-                    ? new Date(health.timestamp).toLocaleDateString()
+                    ? new Date(health.timestamp).toLocaleDateString("en-US", { timeZone: "UTC" })
                     : "N/A"}
                 </p>
               </div>

@@ -515,7 +515,7 @@ export default function TestimonialsTable({
                     <td className="px-5 py-3.5 whitespace-nowrap text-slate-400">
                       <div className="flex items-center gap-1.5 text-[11px]">
                         <Calendar size={12} className="text-slate-500" />
-                        <span>{new Date(item.createdAt).toLocaleDateString()}</span>
+                        <span>{new Date(item.createdAt).toLocaleDateString("en-US", { timeZone: "UTC" })}</span>
                       </div>
                     </td>
 

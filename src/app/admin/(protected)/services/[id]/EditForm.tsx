@@ -372,7 +372,7 @@ export default function EditForm({ service }: EditFormProps) {
                 />
               </div>
               <p className="mt-1 text-[11px] text-slate-500">
-                Created: {new Date(service.createdAt).toLocaleDateString()} · Last updated: {new Date(service.updatedAt).toLocaleDateString()}
+                Created: {new Date(service.createdAt).toLocaleDateString("en-US", { timeZone: "UTC" })} · Last updated: {new Date(service.updatedAt).toLocaleDateString("en-US", { timeZone: "UTC" })}
               </p>
             </div>
 

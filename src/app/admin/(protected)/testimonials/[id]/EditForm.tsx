@@ -335,7 +335,7 @@ export default function EditForm({ testimonial }: EditFormProps) {
             </div>
 
             <div className="pt-1 text-[11px] text-slate-500">
-              Created on: {new Date(testimonial.createdAt).toLocaleDateString()} · Last updated: {new Date(testimonial.updatedAt).toLocaleDateString()}
+              Created on: {new Date(testimonial.createdAt).toLocaleDateString("en-US", { timeZone: "UTC" })} · Last updated: {new Date(testimonial.updatedAt).toLocaleDateString("en-US", { timeZone: "UTC" })}
             </div>
           </div>
 

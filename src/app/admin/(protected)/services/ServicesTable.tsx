@@ -476,7 +476,7 @@ export default function ServicesTable({
                     <td className="px-5 py-3.5 whitespace-nowrap text-slate-400">
                       <div className="flex items-center gap-1.5 text-[11px]">
                         <Calendar size={12} className="text-slate-500" />
-                        <span>{new Date(svc.createdAt).toLocaleDateString()}</span>
+                        <span>{new Date(svc.createdAt).toLocaleDateString("en-US", { timeZone: "UTC" })}</span>
                       </div>
                     </td>
 
@@ -599,7 +599,7 @@ export default function ServicesTable({
                 <div className="flex items-center justify-between pt-3 border-t border-slate-800/60 mt-3 text-xs">
                   <span className="text-[11px] text-slate-500 flex items-center gap-1">
                     <Calendar size={11} />
-                    {new Date(svc.createdAt).toLocaleDateString()}
+                    {new Date(svc.createdAt).toLocaleDateString("en-US", { timeZone: "UTC" })}
                   </span>
                   <div className="flex items-center gap-1.5">
                     <Link

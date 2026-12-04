@@ -325,7 +325,7 @@ export default function EditForm({ faq }: EditFormProps) {
             </div>
 
             <div className="pt-1 text-[11px] text-slate-500">
-              Created on: {new Date(faq.createdAt).toLocaleDateString()} · Last updated: {new Date(faq.updatedAt).toLocaleDateString()}
+              Created on: {new Date(faq.createdAt).toLocaleDateString("en-US", { timeZone: "UTC" })} · Last updated: {new Date(faq.updatedAt).toLocaleDateString("en-US", { timeZone: "UTC" })}
             </div>
           </div>
 
