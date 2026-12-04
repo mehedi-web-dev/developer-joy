@@ -99,7 +99,7 @@ export function SkillsSection() {
       className="py-20 lg:py-28 w-full overflow-hidden border-t border-black/5 dark:border-white/5"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-12">
-        <div className="max-w-2xl">
+        <div className="max-w-2xl mx-auto text-center">
           <span className="text-xs uppercase tracking-widest text-[#65a30d] dark:text-[#c6ff00] font-mono font-semibold block mb-2">
             Technical Expertise
           </span>
@@ -143,7 +143,7 @@ export function SkillsSection() {
       </div>
 
       {/* Subtle Footer Legend */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-8 flex flex-wrap items-center gap-6 text-[11px] font-mono text-zinc-500 dark:text-zinc-500">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-8 flex flex-wrap items-center justify-center gap-6 text-[11px] font-mono text-zinc-500 dark:text-zinc-500">
         <span className="inline-flex items-center gap-1.5">
           <Sparkles className="w-3.5 h-3.5 text-[#65a30d] dark:text-[#c6ff00]" />
           WordPress &amp; WooCommerce
