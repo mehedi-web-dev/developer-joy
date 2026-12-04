@@ -3,6 +3,7 @@ export * from "./scroll-story-wrapper";
 export * from "./expectations";
 export * from "./about";
 export * from "./services-preview";
+export * from "./skills";
 export * from "./projects-preview";
 export * from "./reviews";
 export * from "./faqs";

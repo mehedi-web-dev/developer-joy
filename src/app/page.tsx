@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import {
   ScrollStoryWrapper,
   ServicesPreviewSection,
+  SkillsSection,
   ProjectsPreviewSection,
   ReviewsSection,
   FAQSection,
@@ -38,6 +39,9 @@ export default function Home() {
 
       {/* Services & Automation Section */}
       <ServicesPreviewSection />
+
+      {/* Scrolling Skills & Capabilities Marquee */}
+      <SkillsSection />
 
       {/* Featured Projects Section with 50/50 balanced layout */}
       <ProjectsPreviewSection />
