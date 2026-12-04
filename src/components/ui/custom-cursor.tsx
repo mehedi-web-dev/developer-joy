@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { usePathname } from "next/navigation";
 
 /**
  * Minimal, elegant custom mouse cursor for desktop devices with fine pointer and hover support.
@@ -17,12 +18,20 @@ import * as React from "react";
  * - Automatically disabled on touch / mobile devices and when prefers-reduced-motion is active.
  */
 export function CustomCursor() {
+  const pathname = usePathname();
+  const isAdminRoute = pathname?.startsWith("/admin") ?? false;
   const dotRef = React.useRef<HTMLDivElement>(null);
   const ringRef = React.useRef<HTMLDivElement>(null);
 
   React.useEffect(() => {
-    // Only enable on desktop devices with fine pointer and hover capability
+    // Only enable on desktop devices with fine pointer and hover capability,
+    // and never override the native cursor inside the Admin Panel (/admin/*).
     if (typeof window === "undefined") return;
+
+    if (isAdminRoute) {
+      document.body.classList.remove("has-custom-cursor");
+      return;
+    }
 
     const finePointerQuery = window.matchMedia("(pointer: fine) and (hover: hover)");
     const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -198,7 +207,11 @@ export function CustomCursor() {
       reducedMotionQuery.removeEventListener("change", onMediaChange);
       if (rafId) cancelAnimationFrame(rafId);
     };
-  }, []);
+  }, [isAdminRoute]);
+
+  if (isAdminRoute) {
+    return null;
+  }
 
   return (
     <div

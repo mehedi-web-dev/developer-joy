@@ -190,42 +190,40 @@ body {
   }
 }
 
-/* Global Custom Cursor styles for desktop fine-pointer devices */
+/* Global Custom Cursor styles for desktop fine-pointer devices (only when active) */
 @media (hover: hover) and (pointer: fine) {
-  html,
-  body,
-  body *,
-  body *::before,
-  body *::after {
+  body.has-custom-cursor,
+  body.has-custom-cursor *,
+  body.has-custom-cursor *::before,
+  body.has-custom-cursor *::after {
     cursor: none !important;
   }
 
-  input,
-  textarea,
-  [contenteditable="true"],
-  [contenteditable=""] {
+  body.has-custom-cursor input,
+  body.has-custom-cursor textarea,
+  body.has-custom-cursor [contenteditable="true"],
+  body.has-custom-cursor [contenteditable=""] {
     cursor: text !important;
   }
 
-  input[type="button"],
-  input[type="submit"],
-  input[type="reset"],
-  input[type="checkbox"],
-  input[type="radio"],
-  input[type="range"],
-  input[type="color"],
-  input[type="file"],
-  input[type="image"] {
+  body.has-custom-cursor input[type="button"],
+  body.has-custom-cursor input[type="submit"],
+  body.has-custom-cursor input[type="reset"],
+  body.has-custom-cursor input[type="checkbox"],
+  body.has-custom-cursor input[type="radio"],
+  body.has-custom-cursor input[type="range"],
+  body.has-custom-cursor input[type="color"],
+  body.has-custom-cursor input[type="file"],
+  body.has-custom-cursor input[type="image"] {
     cursor: none !important;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html,
-  body,
-  body *,
-  body *::before,
-  body *::after {
+  body.has-custom-cursor,
+  body.has-custom-cursor *,
+  body.has-custom-cursor *::before,
+  body.has-custom-cursor *::after {
     cursor: auto !important;
   }
 }

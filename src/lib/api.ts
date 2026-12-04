@@ -17,6 +17,7 @@ import { getApiBaseUrl } from './api-config';
 
 // Centralized base URL
 const BASE_URL = getApiBaseUrl();
+const ADMIN_BASE_URL = typeof window !== 'undefined' ? '' : BASE_URL;
 
 
 
@@ -74,7 +75,7 @@ export async function getAdminProjects(params?: {
   if (params?.featured !== undefined) query.append('featured', String(params.featured));
   if (params?.search) query.append('search', params.search);
 
-  const res = await fetch(`${BASE_URL}/api/admin/projects${query.toString() ? `?${query}` : ''}`, {
+  const res = await fetch(`${ADMIN_BASE_URL}/api/admin/projects${query.toString() ? `?${query}` : ''}`, {
     method: 'GET',
     headers: { Accept: 'application/json' },
     credentials: 'include',
@@ -87,7 +88,7 @@ export async function getAdminProjects(params?: {
 }
 
 export async function createAdminProject(payload: Partial<Project>): Promise<ProjectResponse> {
-  const res = await fetch(`${BASE_URL}/api/admin/projects`, {
+  const res = await fetch(`${ADMIN_BASE_URL}/api/admin/projects`, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
@@ -104,7 +105,7 @@ export async function createAdminProject(payload: Partial<Project>): Promise<Pro
 }
 
 export async function updateAdminProject(id: string, payload: Partial<Project>): Promise<ProjectResponse> {
-  const res = await fetch(`${BASE_URL}/api/admin/projects/${encodeURIComponent(id)}`, {
+  const res = await fetch(`${ADMIN_BASE_URL}/api/admin/projects/${encodeURIComponent(id)}`, {
     method: 'PUT',
     headers: {
       'Content-Type': 'application/json',
@@ -121,7 +122,7 @@ export async function updateAdminProject(id: string, payload: Partial<Project>):
 }
 
 export async function deleteAdminProject(id: string): Promise<{ success: boolean; message?: string }> {
-  const res = await fetch(`${BASE_URL}/api/admin/projects/${encodeURIComponent(id)}`, {
+  const res = await fetch(`${ADMIN_BASE_URL}/api/admin/projects/${encodeURIComponent(id)}`, {
     method: 'DELETE',
     headers: { Accept: 'application/json' },
     credentials: 'include',
@@ -182,7 +183,7 @@ export async function getAdminServices(params?: {
   if (params?.featured !== undefined) query.append('featured', String(params.featured));
   if (params?.search) query.append('search', params.search);
 
-  const res = await fetch(`${BASE_URL}/api/admin/services${query.toString() ? `?${query}` : ''}`, {
+  const res = await fetch(`${ADMIN_BASE_URL}/api/admin/services${query.toString() ? `?${query}` : ''}`, {
     method: 'GET',
     headers: { Accept: 'application/json' },
     credentials: 'include',
@@ -195,7 +196,7 @@ export async function getAdminServices(params?: {
 }
 
 export async function createAdminService(payload: Partial<Service>): Promise<ServiceResponse> {
-  const res = await fetch(`${BASE_URL}/api/admin/services`, {
+  const res = await fetch(`${ADMIN_BASE_URL}/api/admin/services`, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
@@ -212,7 +213,7 @@ export async function createAdminService(payload: Partial<Service>): Promise<Ser
 }
 
 export async function updateAdminService(id: string, payload: Partial<Service>): Promise<ServiceResponse> {
-  const res = await fetch(`${BASE_URL}/api/admin/services/${encodeURIComponent(id)}`, {
+  const res = await fetch(`${ADMIN_BASE_URL}/api/admin/services/${encodeURIComponent(id)}`, {
     method: 'PUT',
     headers: {
       'Content-Type': 'application/json',
@@ -229,7 +230,7 @@ export async function updateAdminService(id: string, payload: Partial<Service>):
 }
 
 export async function deleteAdminService(id: string): Promise<{ success: boolean; message?: string }> {
-  const res = await fetch(`${BASE_URL}/api/admin/services/${encodeURIComponent(id)}`, {
+  const res = await fetch(`${ADMIN_BASE_URL}/api/admin/services/${encodeURIComponent(id)}`, {
     method: 'DELETE',
     headers: { Accept: 'application/json' },
     credentials: 'include',
@@ -290,7 +291,7 @@ export async function getAdminTestimonials(params?: {
   if (params?.featured !== undefined) query.append('featured', String(params.featured));
   if (params?.search) query.append('search', params.search);
 
-  const res = await fetch(`${BASE_URL}/api/admin/testimonials${query.toString() ? `?${query}` : ''}`, {
+  const res = await fetch(`${ADMIN_BASE_URL}/api/admin/testimonials${query.toString() ? `?${query}` : ''}`, {
     method: 'GET',
     headers: { Accept: 'application/json' },
     credentials: 'include',
@@ -303,7 +304,7 @@ export async function getAdminTestimonials(params?: {
 }
 
 export async function createAdminTestimonial(payload: Partial<Testimonial>): Promise<TestimonialResponse> {
-  const res = await fetch(`${BASE_URL}/api/admin/testimonials`, {
+  const res = await fetch(`${ADMIN_BASE_URL}/api/admin/testimonials`, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
@@ -320,7 +321,7 @@ export async function createAdminTestimonial(payload: Partial<Testimonial>): Pro
 }
 
 export async function updateAdminTestimonial(id: string, payload: Partial<Testimonial>): Promise<TestimonialResponse> {
-  const res = await fetch(`${BASE_URL}/api/admin/testimonials/${encodeURIComponent(id)}`, {
+  const res = await fetch(`${ADMIN_BASE_URL}/api/admin/testimonials/${encodeURIComponent(id)}`, {
     method: 'PUT',
     headers: {
       'Content-Type': 'application/json',
@@ -337,7 +338,7 @@ export async function updateAdminTestimonial(id: string, payload: Partial<Testim
 }
 
 export async function deleteAdminTestimonial(id: string): Promise<{ success: boolean; message?: string }> {
-  const res = await fetch(`${BASE_URL}/api/admin/testimonials/${encodeURIComponent(id)}`, {
+  const res = await fetch(`${ADMIN_BASE_URL}/api/admin/testimonials/${encodeURIComponent(id)}`, {
     method: 'DELETE',
     headers: { Accept: 'application/json' },
     credentials: 'include',
@@ -402,7 +403,7 @@ export async function getAdminFaqs(params?: {
   if (params?.featured !== undefined) query.append('featured', String(params.featured));
   if (params?.search) query.append('search', params.search);
 
-  const res = await fetch(`${BASE_URL}/api/admin/faqs${query.toString() ? `?${query}` : ''}`, {
+  const res = await fetch(`${ADMIN_BASE_URL}/api/admin/faqs${query.toString() ? `?${query}` : ''}`, {
     method: 'GET',
     headers: { Accept: 'application/json' },
     credentials: 'include',
@@ -415,7 +416,7 @@ export async function getAdminFaqs(params?: {
 }
 
 export async function createAdminFaq(payload: Partial<Faq>): Promise<FaqResponse> {
-  const res = await fetch(`${BASE_URL}/api/admin/faqs`, {
+  const res = await fetch(`${ADMIN_BASE_URL}/api/admin/faqs`, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
@@ -432,7 +433,7 @@ export async function createAdminFaq(payload: Partial<Faq>): Promise<FaqResponse
 }
 
 export async function updateAdminFaq(id: string, payload: Partial<Faq>): Promise<FaqResponse> {
-  const res = await fetch(`${BASE_URL}/api/admin/faqs/${encodeURIComponent(id)}`, {
+  const res = await fetch(`${ADMIN_BASE_URL}/api/admin/faqs/${encodeURIComponent(id)}`, {
     method: 'PUT',
     headers: {
       'Content-Type': 'application/json',
@@ -449,7 +450,7 @@ export async function updateAdminFaq(id: string, payload: Partial<Faq>): Promise
 }
 
 export async function deleteAdminFaq(id: string): Promise<{ success: boolean; message?: string }> {
-  const res = await fetch(`${BASE_URL}/api/admin/faqs/${encodeURIComponent(id)}`, {
+  const res = await fetch(`${ADMIN_BASE_URL}/api/admin/faqs/${encodeURIComponent(id)}`, {
     method: 'DELETE',
     headers: { Accept: 'application/json' },
     credentials: 'include',
@@ -504,7 +505,7 @@ export async function uploadAdminImage(file: File): Promise<UploadImageResponse>
   const uploadUrl =
     typeof window !== 'undefined'
       ? '/api/admin/uploads/images'
-      : `${BASE_URL}/api/admin/uploads/images`;
+      : `${ADMIN_BASE_URL}/api/admin/uploads/images`;
 
   let res: Response;
   try {
