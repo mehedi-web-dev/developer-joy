@@ -20,7 +20,7 @@ export function ThemeProvider({ children, ...props }: ThemeProviderProps) {
   return (
     <NextThemesProvider
       attribute="class"
-      defaultTheme="light"
+      defaultTheme="dark"
       storageKey="joy-portfolio-theme"
       enableSystem={false}
       disableTransitionOnChange={false}

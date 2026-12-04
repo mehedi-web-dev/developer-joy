@@ -76,7 +76,7 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${geistSans.variable} ${geistMono.variable} light h-full antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} dark h-full antialiased`}
     >
       <head>
         <script
@@ -84,12 +84,12 @@ export default function RootLayout({
             __html: `
               try {
                 var stored = localStorage.getItem('joy-portfolio-theme');
-                if (stored === 'dark') {
-                  document.documentElement.classList.add('dark');
-                  document.documentElement.classList.remove('light');
-                } else {
+                if (stored === 'light') {
                   document.documentElement.classList.remove('dark');
                   document.documentElement.classList.add('light');
+                } else {
+                  document.documentElement.classList.add('dark');
+                  document.documentElement.classList.remove('light');
                 }
               } catch (e) {}
             `,
