@@ -18,8 +18,8 @@ const contactInfo = [
   {
     icon: Mail,
     label: "Email",
-    value: "your.email@example.com",
-    href: "mailto:your.email@example.com",
+    value: "workwithjoy9@gmail.com",
+    href: "mailto:workwithjoy9@gmail.com",
   },
   {
     icon: MapPin,
@@ -57,7 +57,7 @@ export default function ContactSection() {
       `Name: ${formData.name}\nEmail: ${formData.email}\n\n${formData.message}`,
     );
 
-    window.location.href = `mailto:your.email@example.com?subject=${subject}&body=${body}`;
+    window.location.href = `mailto:workwithjoy9@gmail.com?subject=${subject}&body=${body}`;
   };
 
   return (
