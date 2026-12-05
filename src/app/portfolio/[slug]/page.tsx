@@ -738,7 +738,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
 
             <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
               <Link
-                href="/contact"
+                href="/#contact"
                 className="inline-flex items-center gap-2 rounded-full bg-[#c6ff00] hover:bg-[#d4ff33] px-8 py-4 text-xs sm:text-sm font-bold text-black uppercase tracking-wider shadow-lg shadow-[#c6ff00]/20 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-[#c6ff00]/35 active:translate-y-0 active:scale-[0.98] transition-all duration-300"
               >
                 <span>Book a Consultation</span>
