@@ -13,7 +13,7 @@ export function AboutSection({
   hideDesktopSlot = false,
 }: AboutSectionProps = {}) {
   return (
-    <section id="about" className="py-20 sm:py-28 px-4 sm:px-6 max-w-6xl mx-auto border-t border-black/10 dark:border-white/10">
+    <section id="about" className="w-full py-20 sm:py-28 px-4 sm:px-6 max-w-6xl mx-auto border-t border-black/10 dark:border-white/10">
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
         {/* Left Column: Bio & Counters */}
         <div className="lg:col-span-7">

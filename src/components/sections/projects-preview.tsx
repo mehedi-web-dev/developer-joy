@@ -168,7 +168,7 @@ export function ProjectsPreviewSection() {
   }, []);
 
   return (
-    <section id="portfolio-preview" className="py-24 px-4 sm:px-6 max-w-6xl mx-auto border-t border-black/10 dark:border-white/10">
+    <section id="portfolio-preview" className="w-full py-24 px-4 sm:px-6 max-w-6xl mx-auto border-t border-black/10 dark:border-white/10">
       {/* Section Header */}
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-16">
         <div className="max-w-2xl">
@@ -235,7 +235,7 @@ export function ProjectsPreviewSection() {
       <div className="mt-16 sm:mt-20 text-center">
         <Link
           href="/portfolio"
-          className="inline-flex items-center gap-3 px-8 py-4 rounded-full bg-[#c6ff00] hover:bg-[#d4ff33] text-black font-bold text-xs sm:text-sm uppercase tracking-wider shadow-lg shadow-[#c6ff00]/20 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-[#c6ff00]/35 active:translate-y-0 active:scale-[0.98] transition-all duration-300 group cursor-pointer"
+          className="inline-flex items-center gap-3 px-5 sm:px-8 py-4 rounded-full bg-[#c6ff00] hover:bg-[#d4ff33] text-black font-bold text-xs sm:text-sm uppercase tracking-wider shadow-lg shadow-[#c6ff00]/20 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-[#c6ff00]/35 active:translate-y-0 active:scale-[0.98] transition-all duration-300 group cursor-pointer"
         >
           <span>Explore All Projects &amp; Case Studies (500+)</span>
           <ArrowUpRight className="w-4 h-4 stroke-[2.5] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />

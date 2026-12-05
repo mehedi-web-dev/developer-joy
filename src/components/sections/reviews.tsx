@@ -119,7 +119,7 @@ export function ReviewsSection() {
   };
 
   return (
-    <section id="reviews" className="py-20 px-4 sm:px-6 max-w-6xl mx-auto border-t border-black/10 dark:border-white/10">
+    <section id="reviews" className="w-full py-20 px-4 sm:px-6 max-w-6xl mx-auto border-t border-black/10 dark:border-white/10 overflow-hidden">
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}

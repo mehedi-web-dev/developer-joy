@@ -58,7 +58,7 @@ export function ExpectationsSection({ hideDesktopSlot = false }: ExpectationsSec
   ];
 
   return (
-    <section id="expectations" className="py-24 px-4 sm:px-6 max-w-6xl mx-auto border-t border-black/10 dark:border-white/10">
+    <section id="expectations" className="w-full py-24 px-4 sm:px-6 max-w-6xl mx-auto border-t border-black/10 dark:border-white/10">
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
         {/* Left Column Content & Accordions */}
         <div className="lg:col-span-7">

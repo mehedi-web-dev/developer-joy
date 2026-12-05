@@ -51,7 +51,7 @@ export function FAQSection() {
   }, []);
 
   return (
-    <section id="faqs" className="py-20 px-4 sm:px-6 max-w-4xl mx-auto border-t border-black/10 dark:border-white/10">
+    <section id="faqs" className="w-full py-20 px-4 sm:px-6 max-w-4xl mx-auto border-t border-black/10 dark:border-white/10">
       <div className="text-center mb-12">
         <span className="text-xs uppercase tracking-widest text-[#65a30d] dark:text-[#c6ff00] font-mono font-semibold block mb-2">
           Questions &amp; Answers
