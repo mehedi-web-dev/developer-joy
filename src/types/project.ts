@@ -6,6 +6,7 @@ export interface Project {
   shortDescription?: string;
   description: string;
   thumbnail: string; // URL to thumbnail image
+  bannerImage?: string; // Optional wide banner image URL for project details page
   gallery?: string[]; // Array of image URLs for project gallery showcase
   liveUrl?: string;
   githubUrl?: string;

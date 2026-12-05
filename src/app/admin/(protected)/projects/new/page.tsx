@@ -79,6 +79,7 @@ export default function NewProjectPage() {
   const [shortDescription, setShortDescription] = useState("");
   const [description, setDescription] = useState("");
   const [thumbnail, setThumbnail] = useState("");
+  const [bannerImage, setBannerImage] = useState("");
   const [gallery, setGallery] = useState<string[]>([]);
   const [liveUrl, setLiveUrl] = useState("");
   const [githubUrl, setGithubUrl] = useState("");
@@ -148,6 +149,10 @@ export default function NewProjectPage() {
       errs.thumbnail = "Thumbnail must be a valid HTTP or HTTPS URL.";
     }
 
+    if (bannerImage.trim() && !isValidUrl(bannerImage)) {
+      errs.bannerImage = "Banner image must be a valid HTTP or HTTPS URL.";
+    }
+
     if (liveUrl.trim() && !isValidUrl(liveUrl)) {
       errs.liveUrl = "Live URL must be a valid HTTP or HTTPS URL.";
     }
@@ -183,6 +188,7 @@ export default function NewProjectPage() {
         description: description.trim(),
         shortDescription: shortDescription.trim() || undefined,
         thumbnail: thumbnail.trim(),
+        bannerImage: bannerImage.trim(),
         gallery,
         liveUrl: liveUrl.trim() || undefined,
         githubUrl: githubUrl.trim() || undefined,
@@ -523,6 +529,28 @@ export default function NewProjectPage() {
               error={errors.thumbnail}
               placeholder="https://images.unsplash.com/..."
               helperText="Upload a JPEG, PNG, or WEBP image (max 5 MB) or enter a direct image URL."
+              aspectRatio="video"
+            />
+          </div>
+
+          {/* Details Page Banner Image Card */}
+          <div className="rounded-2xl border border-slate-800/80 bg-[#0B0F19]/90 p-5 sm:p-6 shadow-sm">
+            <ImageUpload
+              label="Project Banner Image (Details Page)"
+              value={bannerImage}
+              onChange={(url) => {
+                setBannerImage(url);
+                if (errors.bannerImage) {
+                  setErrors((prev) => {
+                    const next = { ...prev };
+                    delete next.bannerImage;
+                    return next;
+                  });
+                }
+              }}
+              error={errors.bannerImage}
+              placeholder="https://images.unsplash.com/..."
+              helperText="Optional wide banner image shown at the top of the Project Details page. Falls back to Thumbnail if empty."
               aspectRatio="video"
             />
           </div>

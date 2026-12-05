@@ -208,6 +208,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
 
   const domain = getDomain(project.liveUrl);
   const formattedDate = formatDate(project.createdAt);
+  const bannerImage = project.bannerImage || project.thumbnail;
   const galleryImages =
     Array.isArray(project.gallery) && project.gallery.length > 0
       ? project.gallery
@@ -348,9 +349,9 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
 
               {/* Main Image Showcase */}
               <div className="relative aspect-video w-full overflow-hidden rounded-b-xl bg-default-950/40 flex items-center justify-center">
-                {project.thumbnail ? (
+                {bannerImage ? (
                   <img
-                    src={project.thumbnail}
+                    src={bannerImage}
                     alt={`${project.title} Full Showcase`}
                     className="h-full w-full object-cover object-top"
                   />
