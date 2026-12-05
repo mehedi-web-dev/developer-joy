@@ -239,17 +239,24 @@ export function PortfolioClient() {
           )}
         </div>
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-10">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
           {filteredProjects.map((project, idx) => (
             <motion.div
               key={project.id || project.slug}
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.35, delay: idx * 0.05 }}
-              className="group relative flex flex-col justify-between bg-white dark:bg-[#141517] rounded-[28px] sm:rounded-[32px] border border-black/10 dark:border-white/10 overflow-hidden shadow-xl hover:border-[#c6ff00]/60 transition-all duration-300"
+              className="group relative flex flex-col justify-between bg-white dark:bg-[#141517] rounded-[28px] sm:rounded-[32px] border border-black/10 dark:border-white/10 overflow-hidden shadow-xl hover:border-[#c6ff00]/60 transition-all duration-300 cursor-pointer"
             >
+              {/* Full-card stretched link */}
+              <Link
+                href={`/portfolio/${project.slug}`}
+                aria-label={`View ${project.title} case study`}
+                className="absolute inset-0 z-10"
+              />
+
               {/* Card Image */}
-              <div className="relative w-full h-[240px] sm:h-[300px] overflow-hidden bg-zinc-900">
+              <div className="relative w-full h-[220px] sm:h-[240px] overflow-hidden bg-zinc-900">
                 <img
                   src={project.image}
                   alt={project.title}
@@ -263,7 +270,7 @@ export function PortfolioClient() {
               </div>
 
               {/* Card Body */}
-              <div className="p-6 sm:p-8 flex flex-col justify-between flex-1 bg-gradient-to-br from-zinc-50/50 to-white dark:from-[#141517] dark:to-[#111214]">
+              <div className="p-6 flex flex-col justify-between flex-1 bg-gradient-to-br from-zinc-50/50 to-white dark:from-[#141517] dark:to-[#111214]">
                 <div>
                   <h3 className="text-xl sm:text-2xl font-display font-extrabold text-zinc-900 dark:text-white mb-3 group-hover:text-[#65a30d] dark:group-hover:text-[#c6ff00] transition-colors leading-tight">
                     {project.title}
@@ -298,20 +305,17 @@ export function PortfolioClient() {
 
                   {/* Actions */}
                   <div className="pt-4 border-t border-black/10 dark:border-white/10 flex items-center justify-between gap-3">
-                    <Link
-                      href={`/portfolio/${project.slug}`}
-                      className="inline-flex items-center gap-1.5 text-xs font-bold text-zinc-900 dark:text-white hover:text-[#65a30d] dark:hover:text-[#c6ff00] transition-colors"
-                    >
+                    <span className="inline-flex items-center gap-1.5 text-xs font-bold text-zinc-900 dark:text-white group-hover:text-[#65a30d] dark:group-hover:text-[#c6ff00] transition-colors">
                       <span>View Case Study</span>
                       <ChevronRight className="w-4 h-4" />
-                    </Link>
+                    </span>
 
                     {project.liveUrl && (
                       <a
                         href={project.liveUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 text-xs font-mono text-zinc-500 hover:text-black dark:hover:text-[#c6ff00] transition-colors"
+                        className="relative z-20 inline-flex items-center gap-1 text-xs font-mono text-zinc-500 hover:text-black dark:hover:text-[#c6ff00] transition-colors"
                       >
                         <span>Live Site</span>
                         <ArrowUpRight className="w-3.5 h-3.5" />
