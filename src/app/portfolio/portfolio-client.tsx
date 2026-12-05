@@ -403,10 +403,10 @@ export function PortfolioClient() {
               <span>WhatsApp: +880 1610-186886</span>
             </a>
             <a
-              href="mailto:joykhanfiverr@gmail.com"
+              href="mailto:workwithjoy9@gmail.com"
               className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white/10 hover:bg-white/20 text-white font-mono text-xs transition-colors"
             >
-              joykhanfiverr@gmail.com
+              workwithjoy9@gmail.com
             </a>
           </div>
         </div>

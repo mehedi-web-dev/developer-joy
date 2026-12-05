@@ -74,10 +74,10 @@ export function AboutSection({
               <ChevronRight className="w-4 h-4" />
             </Link>
             <a
-              href="mailto:joykhanfiverr@gmail.com"
+              href="mailto:workwithjoy9@gmail.com"
               className="text-xs font-mono text-zinc-600 dark:text-zinc-400 hover:text-black dark:hover:text-white transition-colors break-all"
             >
-              joykhanfiverr@gmail.com
+              workwithjoy9@gmail.com
             </a>
           </div>
         </div>

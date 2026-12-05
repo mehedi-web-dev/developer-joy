@@ -95,7 +95,7 @@ export async function POST(request: NextRequest) {
     await transporter.verify();
 
     // Send email
-    const recipient = process.env.CONTACT_RECEIVER_EMAIL || "joykhanfiverr@gmail.com";
+    const recipient = process.env.CONTACT_RECEIVER_EMAIL || "workwithjoy9@gmail.com";
 
     await transporter.sendMail({
       from: `"DeveloperJoy Portfolio" <${emailUser}>`,

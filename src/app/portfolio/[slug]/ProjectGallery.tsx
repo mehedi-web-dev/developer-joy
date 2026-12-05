@@ -69,18 +69,26 @@ export default function ProjectGallery({
 
   return (
     <>
-      {/* Gallery Grid */}
-      <div className={`grid gap-6 ${images.length === 1 ? "grid-cols-1 max-w-4xl mx-auto" : "grid-cols-1 md:grid-cols-2"}`}>
+      {/* Gallery Grid (3-column 3:5 portrait layout for 720x1200 showcase screenshots) */}
+      <div
+        className={`grid gap-6 ${
+          images.length === 1
+            ? "grid-cols-1 max-w-sm mx-auto"
+            : images.length === 2
+              ? "grid-cols-1 sm:grid-cols-2 max-w-3xl mx-auto"
+              : "grid-cols-1 sm:grid-cols-2 lg:grid-cols-3"
+        }`}
+      >
         {images.map((imgUrl, idx) => (
           <ScrollReveal key={`${imgUrl}-${idx}`} delay={idx * 0.08}>
             <div
               onClick={() => setActiveIdx(idx)}
-              className="group relative aspect-video cursor-pointer overflow-hidden rounded-2xl border border-divider bg-default-100 shadow-md transition-all hover:border-primary/50 hover:shadow-xl hover:shadow-primary/5"
+              className="group relative aspect-[3/5] cursor-pointer overflow-hidden rounded-2xl border border-divider bg-default-100 shadow-md transition-all hover:border-primary/50 hover:shadow-xl hover:shadow-primary/5"
             >
               <img
                 src={imgUrl}
                 alt={`${projectTitle} Showcase ${idx + 1}`}
-                className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
                 loading="lazy"
               />
 
