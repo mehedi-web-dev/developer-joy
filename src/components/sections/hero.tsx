@@ -66,7 +66,7 @@ export function HeroSection({
             DEVELOPER
           </h2>
           <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 font-medium leading-relaxed max-w-sm mt-3 sm:mt-4">
-            WordPress Developer specializing in custom websites, bug fixing, malware removal, WooCommerce, and website security.
+            Senior WordPress and Security Specialist specializing in custom websites, bug fixing, malware removal, WooCommerce, and website security.
           </p>
         </div>
       </div>

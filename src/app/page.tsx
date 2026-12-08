@@ -10,24 +10,24 @@ import {
 } from "@/components/sections";
 
 export const metadata: Metadata = {
-  title: "Developer Joy | WordPress Developer",
+  title: "Developer Joy | Senior WordPress and Security Specialist",
   description:
-    "WordPress Developer specializing in custom websites, bug fixing, malware removal, WooCommerce, and website security.",
+    "Senior WordPress and Security Specialist specializing in custom websites, bug fixing, malware removal, WooCommerce, and website security.",
   alternates: {
     canonical: "/",
   },
   openGraph: {
-    title: "Developer Joy | WordPress Developer",
+    title: "Developer Joy | Senior WordPress and Security Specialist",
     description:
-      "WordPress Developer specializing in custom websites, bug fixing, malware removal, WooCommerce, and website security.",
+      "Senior WordPress and Security Specialist specializing in custom websites, bug fixing, malware removal, WooCommerce, and website security.",
     url: "/",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Developer Joy | WordPress Developer",
+    title: "Developer Joy | Senior WordPress and Security Specialist",
     description:
-      "WordPress Developer specializing in custom websites, bug fixing, malware removal, WooCommerce, and website security.",
+      "Senior WordPress and Security Specialist specializing in custom websites, bug fixing, malware removal, WooCommerce, and website security.",
   },
 };
 
